@@ -1,0 +1,535 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operations Overview Dashboard — Meridian BioSupply</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c5f9ce648b7f8b04===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1F2E1',
+        'on-success-container': '#0A3622',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D6',
+        'on-warning-container': '#4D2D00',
+        'light-primary': '#22614F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#3D7A67',
+        'light-on-primary-container': '#CAFFEA',
+        'light-secondary': '#4C635A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE5DA',
+        'light-on-secondary-container': '#50675F',
+        'light-tertiary': '#814640',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#9E5E57',
+        'light-on-tertiary-container': '#FFF1EF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F8',
+        'light-on-background': '#1B1C1C',
+        'light-surface': '#FCF9F8',
+        'light-surface-dim': '#DCD9D9',
+        'light-surface-bright': '#FCF9F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3F2',
+        'light-surface-container': '#F0EDED',
+        'light-surface-container-high': '#EAE7E7',
+        'light-surface-container-highest': '#E4E2E1',
+        'light-on-surface': '#1B1C1C',
+        'light-surface-variant': '#DBE5DF',
+        'light-on-surface-variant': '#404945',
+        'light-outline': '#707974',
+        'light-outline-variant': '#BFC9C3',
+        'light-inverse-surface': '#303030',
+        'light-inverse-on-surface': '#F3F0EF',
+        'light-inverse-primary': '#95D3BD',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#95D3BD',
+        'dark-on-primary': '#00382B',
+        'dark-primary-container': '#3D7A67',
+        'dark-on-primary-container': '#CAFFEA',
+        'dark-secondary': '#B3CCC1',
+        'dark-on-secondary': '#1F352D',
+        'dark-secondary-container': '#3A5048',
+        'dark-on-secondary-container': '#A8C1B7',
+        'dark-tertiary': '#FFB4AB',
+        'dark-on-tertiary': '#52211D',
+        'dark-tertiary-container': '#9E5E57',
+        'dark-on-tertiary-container': '#FFF1EF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131313',
+        'dark-on-background': '#E4E2E1',
+        'dark-surface': '#131313',
+        'dark-surface-dim': '#131313',
+        'dark-surface-bright': '#393939',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1B1C1C',
+        'dark-surface-container': '#1F2020',
+        'dark-surface-container-high': '#2A2A2A',
+        'dark-surface-container-highest': '#353535',
+        'dark-on-surface': '#E4E2E1',
+        'dark-surface-variant': '#404945',
+        'dark-on-surface-variant': '#BFC9C3',
+        'dark-outline': '#89938E',
+        'dark-outline-variant': '#404945',
+        'dark-inverse-surface': '#E4E2E1',
+        'dark-inverse-on-surface': '#303030',
+        'dark-inverse-primary': '#2B6957',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Shared Top Navigation Shell -->
+    <header class="sticky top-0 z-30 h-14 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-xl">
+        <a href="OperationsDashboard.html" class="flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBX6A7aLHcypxDimqvMtZiTvDkpNs4JXxLHoh83TZKQ4nB2Ulg9A6Blzn_7N_QQEjagZQprfBVNxmQTbHyiVWIGtGcRZch8c42tYTf5lnBud_mPNTKhVKC9Ur17k539FVuSesB1ISDftaiW-INj0nk-AQJ0tOYzN34YZ3IniXe7kvgUK9nWzBnyZwxwV_gnlEKJi_e3zbAmcAnK61i1UWQ8Qsl-l0LrwYcNac9COwYa-Sc1e7ek4A_DMWE" alt="Glitera Ceramic" class="h-8 w-auto object-contain" data-stitch-original-src="0f43ad200deec8ae===../../uploads/glitera-logo-design-black-21907b.png">
+        </a>
+
+        <nav aria-label="Primary" class="flex items-center gap-gutter-lg h-14">
+          <a href="OperationsDashboard.html" aria-current="page" class="h-full inline-flex items-center border-b-2 border-light-primary text-light-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../orders-queue/OrdersQueue.html" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Orders</span>
+          </a>
+          <a href="../order-detail/OrderDetail.html" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Fulfillment</span>
+          </a>
+          <a href="#accounts" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Accounts</span>
+          </a>
+          <a href="#inventory" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Inventory</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <!-- COMPONENT: input-field-search -->
+        <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="relative flex items-center w-72">
+          <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search orders</span>
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search PO #, account, or SKU..." class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low pl-9 pr-3 py-1.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <div class="flex items-center gap-2 pl-2 border-l border-light-outline-variant">
+          <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md">
+            <span data-design-text-token="label-md">ER</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Elena Rostova</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Ops Lead</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-[1440px] w-full mx-auto px-page-margin py-gutter-xl flex-1 flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <section class="flex flex-wrap items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Operations overview</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Chicago Cold-Chain Hub · Next LTL &amp; FedEx Custom Critical cutoff at 16:00 CST (in 1h 30m)
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-secondary -->
+          <a href="../orders-queue/OrdersQueue.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Open orders queue</span>
+          </a>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Create purchase order</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Top SLA Summary Strip (Asymmetric: 1 Hero Metric + 3 Compact Counters) -->
+      <section aria-label="SLA and queue metrics" class="grid grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- Hero Metric Card -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-12 lg:col-span-5 h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-6 flex flex-col justify-between gap-4">
+          <header class="flex items-center justify-between gap-2">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">On-time SLA rate (7d)</h2>
+            <!-- COMPONENT: badge-success -->
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container tabular-nums">
+              <span class="font-label text-label-md" data-design-text-token="label-md">+1.4% vs prior wk</span>
+            </span>
+          </header>
+          <div class="flex flex-col gap-3">
+            <div class="flex items-baseline gap-3">
+              <p class="font-headline text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">98.4%</p>
+              <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">184 of 187 POs dispatched within window</p>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="98" aria-valuemin="0" aria-valuemax="100" aria-label="SLA compliance 98.4%">
+              <div class="h-full bg-light-primary rounded-full" style="width: 98.4%"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 Compact Counters -->
+        <div class="col-span-12 lg:col-span-7 grid grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-6 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Active queue</h2>
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">inventory_2</span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">38</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">14 ready to pick · $214,900</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-6 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">16:00 cutoff</h2>
+              <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">schedule</span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">6</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">4 cold-chain · 2 ambient LTL</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-6 flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Exceptions</h2>
+              <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">warning</span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <p class="font-headline text-headline-lg text-light-secondary tabular-nums" data-design-text-token="headline-lg">5</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">3 credit holds · 2 lot short-ships</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2-Column Split: Fulfillment Pipeline + Urgent Exceptions Queue -->
+      <section class="grid grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- Left: Fulfillment Pipeline -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-12 lg:col-span-7 h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-6 flex flex-col justify-between gap-6">
+          <header class="flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Fulfillment pipeline</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Live distribution across today&#39;s 64 scheduled wholesale POs</p>
+            </div>
+            <a href="../orders-queue/OrdersQueue.html" class="font-label text-label-md text-light-primary hover:underline">
+              <span data-design-text-token="label-md">Filter by stage</span>
+            </a>
+          </header>
+
+          <div class="flex flex-col gap-4">
+            <div class="grid grid-cols-12 items-center gap-4">
+              <span class="col-span-4 font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Pending approval</span>
+              <div class="col-span-6 h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full bg-light-outline rounded-full" style="width: 14%"></div>
+              </div>
+              <span class="col-span-2 text-right font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">9 POs</span>
+            </div>
+
+            <div class="grid grid-cols-12 items-center gap-4">
+              <span class="col-span-4 font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Ready to pick</span>
+              <div class="col-span-6 h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full bg-light-primary rounded-full" style="width: 22%"></div>
+              </div>
+              <span class="col-span-2 text-right font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">14 POs</span>
+            </div>
+
+            <div class="grid grid-cols-12 items-center gap-4">
+              <span class="col-span-4 font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Packing &amp; cold-pack</span>
+              <div class="col-span-6 h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full bg-light-primary-container rounded-full" style="width: 12.5%"></div>
+              </div>
+              <span class="col-span-2 text-right font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">8 POs</span>
+            </div>
+
+            <div class="grid grid-cols-12 items-center gap-4">
+              <span class="col-span-4 font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Staged at dock</span>
+              <div class="col-span-6 h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full bg-warning rounded-full" style="width: 11%"></div>
+              </div>
+              <span class="col-span-2 text-right font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">7 POs</span>
+            </div>
+
+            <div class="grid grid-cols-12 items-center gap-4">
+              <span class="col-span-4 font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Dispatched today</span>
+              <div class="col-span-6 h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                <div class="h-full bg-success rounded-full" style="width: 40.5%"></div>
+              </div>
+              <span class="col-span-2 text-right font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">26 POs</span>
+            </div>
+          </div>
+
+          <footer class="pt-4 border-t border-light-outline-variant flex items-center justify-between text-body-sm text-light-on-surface-variant">
+            <span data-design-text-token="body-sm">Cold-chain capacity: 78% utilized (Dock B)</span>
+            <span class="tabular-nums" data-design-text-token="body-sm">Total staged value: $94,210.00</span>
+          </footer>
+        </article>
+
+        <!-- Right: Urgent Exceptions Queue -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="col-span-12 lg:col-span-5 h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-6 flex flex-col justify-between gap-4">
+          <header class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Requires immediate action</h2>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-light-secondary text-light-on-secondary tabular-nums">
+              <span class="font-label text-label-md" data-design-text-token="label-md">3</span>
+            </span>
+          </header>
+
+          <div class="flex flex-col gap-3">
+            <a href="../order-detail/OrderDetail.html" class="p-3.5 rounded-DEFAULT bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant flex items-start justify-between gap-3 transition-colors duration-state-change">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">PO-84919</span>
+                  <!-- COMPONENT: badge-error -->
+                  <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Credit hold</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Cascadia Medical Group · $28,450.00 (Net-45 limit)</p>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant mt-0.5" aria-hidden="true">chevron_right</span>
+            </a>
+
+            <a href="../order-detail/OrderDetail.html" class="p-3.5 rounded-DEFAULT bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant flex items-start justify-between gap-3 transition-colors duration-state-change">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">PO-84917</span>
+                  <!-- COMPONENT: badge-warning -->
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Lot short-ship</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Beacon Hill Pathology · 6 cases Reagent X2 short</p>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant mt-0.5" aria-hidden="true">chevron_right</span>
+            </a>
+
+            <a href="../order-detail/OrderDetail.html" class="p-3.5 rounded-DEFAULT bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant flex items-start justify-between gap-3 transition-colors duration-state-change">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">PO-84920</span>
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Cutoff 16:00</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Northside Diagnostics Lab · 24 cases awaiting wave</p>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant mt-0.5" aria-hidden="true">chevron_right</span>
+            </a>
+          </div>
+
+          <footer class="pt-2">
+            <a href="../orders-queue/OrdersQueue.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-DEFAULT text-light-primary hover:bg-light-surface-variant transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">View all 5 exceptions in queue</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Bottom Recent Purchase Orders Table -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-4">
+          <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Priority purchase orders</h2>
+          <a href="../orders-queue/OrdersQueue.html" class="font-label text-label-md text-light-primary hover:underline">
+            <span data-design-text-token="label-md">See all 187 orders</span>
+          </a>
+        </div>
+
+        <!-- COMPONENT: table-standard -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label text-label-md"><span data-design-text-token="label-md">PO number</span></th>
+                <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label text-label-md"><span data-design-text-token="label-md">Account</span></th>
+                <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label text-label-md"><span data-design-text-token="label-md">Terms</span></th>
+                <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label text-label-md text-right"><span data-design-text-token="label-md">Cases</span></th>
+                <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label text-label-md"><span data-design-text-token="label-md">Stage</span></th>
+                <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label text-label-md"><span data-design-text-token="label-md">Carrier window</span></th>
+                <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label text-label-md text-right"><span data-design-text-token="label-md">Total</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-4 py-3.5 font-mono text-mono-md text-light-primary tabular-nums">
+                  <a href="../order-detail/OrderDetail.html" class="hover:underline" data-design-text-token="mono-md">PO-84920</a>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Northside Diagnostics Lab</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Net-30</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">24</span></td>
+                <td class="px-4 py-3.5">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Ready to pick</span>
+                  </span>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-md">16:00 Cold-Chain</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">$14,820.00</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-4 py-3.5 font-mono text-mono-md text-light-primary tabular-nums">
+                  <a href="../order-detail/OrderDetail.html" class="hover:underline" data-design-text-token="mono-md">PO-84919</a>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Cascadia Medical Group</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Net-45</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">42</span></td>
+                <td class="px-4 py-3.5">
+                  <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Credit hold</span>
+                  </span>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Review overdue</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">$28,450.00</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-4 py-3.5 font-mono text-mono-md text-light-primary tabular-nums">
+                  <a href="../order-detail/OrderDetail.html" class="hover:underline" data-design-text-token="mono-md">PO-84918</a>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">St. Jude Regional Clinic</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Net-30</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">14</span></td>
+                <td class="px-4 py-3.5">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Packing</span>
+                  </span>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-md">16:00 Cold-Chain</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">$9,140.00</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-4 py-3.5 font-mono text-mono-md text-light-primary tabular-nums">
+                  <a href="../order-detail/OrderDetail.html" class="hover:underline" data-design-text-token="mono-md">PO-84917</a>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Beacon Hill Pathology</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Net-30</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">30</span></td>
+                <td class="px-4 py-3.5">
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Lot short-ship</span>
+                  </span>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Lot backorder</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">$19,600.00</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-4 py-3.5 font-mono text-mono-md text-light-primary tabular-nums">
+                  <a href="../order-detail/OrderDetail.html" class="hover:underline" data-design-text-token="mono-md">PO-84916</a>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Great Lakes BioLabs</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Net-60</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">56</span></td>
+                <td class="px-4 py-3.5">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Dispatched</span>
+                  </span>
+                </td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">FedEx Custom</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">$31,200.00</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low px-page-margin py-gutter-md">
+      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4 text-body-sm text-light-on-surface-variant">
+        <span data-design-text-token="body-sm">Meridian BioSupply · Chicago Cold-Chain Distribution Hub</span>
+        <span class="tabular-nums" data-design-text-token="body-sm">10 Dec 2026 · 14:30 CST</span>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

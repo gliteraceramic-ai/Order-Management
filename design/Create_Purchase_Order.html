@@ -1,0 +1,663 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Purchase Order — Glitera Ceramic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c5f9ce648b7f8b04===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1F2E1',
+        'on-success-container': '#0A3622',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D6',
+        'on-warning-container': '#4D2D00',
+        'light-primary': '#22614F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#3D7A67',
+        'light-on-primary-container': '#CAFFEA',
+        'light-secondary': '#4C635A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE5DA',
+        'light-on-secondary-container': '#50675F',
+        'light-tertiary': '#814640',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#9E5E57',
+        'light-on-tertiary-container': '#FFF1EF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F8',
+        'light-on-background': '#1B1C1C',
+        'light-surface': '#FCF9F8',
+        'light-surface-dim': '#DCD9D9',
+        'light-surface-bright': '#FCF9F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3F2',
+        'light-surface-container': '#F0EDED',
+        'light-surface-container-high': '#EAE7E7',
+        'light-surface-container-highest': '#E4E2E1',
+        'light-on-surface': '#1B1C1C',
+        'light-surface-variant': '#DBE5DF',
+        'light-on-surface-variant': '#404945',
+        'light-outline': '#707974',
+        'light-outline-variant': '#BFC9C3',
+        'light-inverse-surface': '#303030',
+        'light-inverse-on-surface': '#F3F0EF',
+        'light-inverse-primary': '#95D3BD',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#95D3BD',
+        'dark-on-primary': '#00382B',
+        'dark-primary-container': '#3D7A67',
+        'dark-on-primary-container': '#CAFFEA',
+        'dark-secondary': '#B3CCC1',
+        'dark-on-secondary': '#1F352D',
+        'dark-secondary-container': '#3A5048',
+        'dark-on-secondary-container': '#A8C1B7',
+        'dark-tertiary': '#FFB4AB',
+        'dark-on-tertiary': '#52211D',
+        'dark-tertiary-container': '#9E5E57',
+        'dark-on-tertiary-container': '#FFF1EF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131313',
+        'dark-on-background': '#E4E2E1',
+        'dark-surface': '#131313',
+        'dark-surface-dim': '#131313',
+        'dark-surface-bright': '#393939',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1B1C1C',
+        'dark-surface-container': '#1F2020',
+        'dark-surface-container-high': '#2A2A2A',
+        'dark-surface-container-highest': '#353535',
+        'dark-on-surface': '#E4E2E1',
+        'dark-surface-variant': '#404945',
+        'dark-on-surface-variant': '#BFC9C3',
+        'dark-outline': '#89938E',
+        'dark-outline-variant': '#404945',
+        'dark-inverse-surface': '#E4E2E1',
+        'dark-inverse-on-surface': '#303030',
+        'dark-inverse-primary': '#2B6957',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Shared Top Navigation Shell -->
+    <header class="sticky top-0 z-30 h-14 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-xl">
+        <a href="../operations-dashboard/OperationsDashboard.html" class="flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBX6A7aLHcypxDimqvMtZiTvDkpNs4JXxLHoh83TZKQ4nB2Ulg9A6Blzn_7N_QQEjagZQprfBVNxmQTbHyiVWIGtGcRZch8c42tYTf5lnBud_mPNTKhVKC9Ur17k539FVuSesB1ISDftaiW-INj0nk-AQJ0tOYzN34YZ3IniXe7kvgUK9nWzBnyZwxwV_gnlEKJi_e3zbAmcAnK61i1UWQ8Qsl-l0LrwYcNac9COwYa-Sc1e7ek4A_DMWE" alt="Glitera Ceramic" class="h-8 w-auto object-contain" data-stitch-original-src="0f43ad200deec8ae===../../uploads/glitera-logo-design-black-21907b.png">
+        </a>
+
+        <nav aria-label="Primary" class="flex items-center gap-gutter-lg h-14">
+          <a href="../operations-dashboard/OperationsDashboard.html" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../orders-queue/OrdersQueue.html" aria-current="page" class="h-full inline-flex items-center border-b-2 border-light-primary text-light-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Orders</span>
+          </a>
+          <a href="../order-detail/OrderDetail.html" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Fulfillment</span>
+          </a>
+          <a href="#accounts" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Accounts</span>
+          </a>
+          <a href="#inventory" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Inventory</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <!-- COMPONENT: input-field-search -->
+        <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="relative flex items-center w-72">
+          <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search orders</span>
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search PO #, account, or SKU..." class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low pl-9 pr-3 py-1.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <div class="flex items-center gap-2 pl-2 border-l border-light-outline-variant">
+          <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md">
+            <span data-design-text-token="label-md">ER</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Elena Rostova</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Ops Lead</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-[1440px] w-full mx-auto px-page-margin py-gutter-xl flex-1 flex flex-col gap-gutter-xl">
+
+      <!-- Contextual Page Header -->
+      <section class="flex flex-col gap-gutter-md">
+        <a href="../orders-queue/OrdersQueue.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-primary w-fit transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Back to orders queue</span>
+        </a>
+
+        <div class="flex flex-wrap items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Create purchase order</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Enter party, ceramic tile specifications, pricing, and dispatch schedule for a new wholesale PO.
+            </p>
+          </div>
+          <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">Draft · PO-84921</span>
+        </div>
+      </section>
+
+      <!-- 2-Column Form + Live Summary -->
+      <section class="grid grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left: Purchase Order Form -->
+        <form id="po-form" class="col-span-12 lg:col-span-8 bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-6 flex flex-col gap-6">
+          <header class="border-b border-light-outline-variant pb-4 flex items-center justify-between gap-4">
+            <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Order details</h2>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">All fields required</span>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Purchase company -->
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Purchase company</span>
+              <select id="purchase-company" class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="Glitera Ceramic Pvt. Ltd. (Morbi)">Glitera Ceramic Pvt. Ltd. (Morbi)</option>
+                <option value="Glitera Vitrified LLP">Glitera Vitrified LLP</option>
+                <option value="Glitera Granito Exports">Glitera Granito Exports</option>
+              </select>
+            </label>
+
+            <!-- Party name -->
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Party name</span>
+              <select id="party-name" class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="Shree Ganesh Tiles &amp; Marbles">Shree Ganesh Tiles &amp; Marbles</option>
+                <option value="Apex Ceramic Distributors">Apex Ceramic Distributors</option>
+                <option value="Mahalaxmi Buildcon Pvt. Ltd.">Mahalaxmi Buildcon Pvt. Ltd.</option>
+                <option value="Vanguard Stone &amp; Tile Co.">Vanguard Stone &amp; Tile Co.</option>
+              </select>
+            </label>
+
+            <!-- Status -->
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Status</span>
+              <select id="order-status" class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="Pending approval">Pending approval</option>
+                <option value="Ready to pick" selected>Ready to pick</option>
+                <option value="Packing">Packing</option>
+                <option value="Dispatched">Dispatched</option>
+              </select>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Order date -->
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Order date</span>
+                <input id="order-date" type="date" value="2026-12-10" required class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <!-- Estimated dispatch date -->
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Estimated dispatch date</span>
+                <input id="dispatch-date" type="date" value="2026-12-12" required class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+            </div>
+          </div>
+
+          <!-- Multi-Size Line Items Table -->
+          <div class="flex flex-col gap-3 pt-2">
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Tile sizes &amp; quantities</h3>
+              <button id="add-size-row" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Add size</span>
+              </button>
+            </div>
+
+            <!-- COMPONENT: table-standard -->
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label text-label-md"><span data-design-text-token="label-md">Size</span></th>
+                    <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label text-label-md w-36"><span data-design-text-token="label-md">Quantity (boxes)</span></th>
+                    <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label text-label-md w-40"><span data-design-text-token="label-md">Price / box (₹)</span></th>
+                    <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label text-label-md text-right w-40"><span data-design-text-token="label-md">Line total</span></th>
+                    <th scope="col" class="px-3 py-3 text-light-on-surface-variant font-label text-label-md w-12"><span class="sr-only font-label text-label-md" data-design-text-token="label-md">Remove</span></th>
+                  </tr>
+                </thead>
+                <tbody id="line-items-tbody" class="divide-y divide-light-outline-variant">
+                  <tr class="line-item-row">
+                    <td class="px-4 py-2.5">
+                      <select aria-label="Tile size" class="row-size w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                        <option value="600 × 600 mm" selected>600 × 600 mm (Porcelain Floor)</option>
+                        <option value="800 × 1600 mm">800 × 1600 mm (Large Slab)</option>
+                        <option value="1200 × 1200 mm">1200 × 1200 mm (Matte Tile)</option>
+                        <option value="300 × 600 mm">300 × 600 mm (Wall Ceramic)</option>
+                      </select>
+                    </td>
+                    <td class="px-4 py-2.5">
+                      <input type="number" min="1" value="120" aria-label="Quantity in boxes" class="row-qty w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    </td>
+                    <td class="px-4 py-2.5">
+                      <input type="number" min="0" step="0.01" value="850.00" aria-label="Price per box in INR" class="row-price w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    </td>
+                    <td class="px-4 py-2.5 text-right font-body text-body-md text-light-on-surface tabular-nums">
+                      <span class="row-total" data-design-text-token="body-md">₹1,02,000.00</span>
+                    </td>
+                    <td class="px-3 py-2.5 text-right">
+                      <button type="button" aria-label="Remove size row" class="remove-row inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-error transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr class="line-item-row">
+                    <td class="px-4 py-2.5">
+                      <select aria-label="Tile size" class="row-size w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                        <option value="600 × 600 mm">600 × 600 mm (Porcelain Floor)</option>
+                        <option value="800 × 1600 mm" selected>800 × 1600 mm (Large Slab)</option>
+                        <option value="1200 × 1200 mm">1200 × 1200 mm (Matte Tile)</option>
+                        <option value="300 × 600 mm">300 × 600 mm (Wall Ceramic)</option>
+                      </select>
+                    </td>
+                    <td class="px-4 py-2.5">
+                      <input type="number" min="1" value="45" aria-label="Quantity in boxes" class="row-qty w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    </td>
+                    <td class="px-4 py-2.5">
+                      <input type="number" min="0" step="0.01" value="1450.00" aria-label="Price per box in INR" class="row-price w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    </td>
+                    <td class="px-4 py-2.5 text-right font-body text-body-md text-light-on-surface tabular-nums">
+                      <span class="row-total" data-design-text-token="body-md">₹65,250.00</span>
+                    </td>
+                    <td class="px-3 py-2.5 text-right">
+                      <button type="button" aria-label="Remove size row" class="remove-row inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-error transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Form Actions -->
+          <footer class="pt-4 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+            <span id="save-feedback" class="font-body text-body-sm text-success hidden" role="status" data-design-text-token="body-sm">Purchase order PO-84921 created and added to queue.</span>
+            <div class="flex items-center gap-gutter-sm ml-auto">
+              <!-- COMPONENT: button-secondary -->
+              <a href="../orders-queue/OrdersQueue.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Cancel</span>
+              </a>
+
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Create purchase order</span>
+              </button>
+            </div>
+          </footer>
+        </form>
+
+        <!-- Right: Live Order Summary -->
+        <aside class="col-span-12 lg:col-span-4 bg-light-surface-container-low rounded-md border border-light-outline-variant p-6 flex flex-col gap-5">
+          <header class="flex items-center justify-between gap-2 border-b border-light-outline-variant pb-4">
+            <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Order summary</h2>
+            <!-- COMPONENT: badge-status -->
+            <span id="summary-status-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant">
+              <span id="summary-status-text" class="font-label text-label-md" data-design-text-token="label-md">Ready to pick</span>
+            </span>
+          </header>
+
+          <dl class="flex flex-col gap-3">
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Purchase company</dt>
+              <dd id="summary-company" class="font-body text-body-md text-light-on-surface text-right" data-design-text-token="body-md">Glitera Ceramic Pvt. Ltd. (Morbi)</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Party name</dt>
+              <dd id="summary-party" class="font-body text-body-md text-light-on-surface text-right" data-design-text-token="body-md">Shree Ganesh Tiles &amp; Marbles</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Sizes</dt>
+              <dd id="summary-sizes" class="font-body text-body-md text-light-on-surface text-right tabular-nums" data-design-text-token="body-md">2 line items</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total quantity</dt>
+              <dd id="summary-qty" class="font-body text-body-md text-light-on-surface text-right tabular-nums" data-design-text-token="body-md">165 boxes</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Order date</dt>
+              <dd id="summary-order-date" class="font-body text-body-md text-light-on-surface text-right tabular-nums" data-design-text-token="body-md">2026-12-10</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Est. dispatch</dt>
+              <dd id="summary-dispatch-date" class="font-body text-body-md text-light-on-surface text-right tabular-nums" data-design-text-token="body-md">2026-12-12</dd>
+            </div>
+          </dl>
+
+          <div class="pt-4 border-t border-light-outline-variant flex items-baseline justify-between gap-4">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Order total</span>
+            <span id="summary-total" class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">₹1,67,250.00</span>
+          </div>
+        </aside>
+
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low px-page-margin py-gutter-md">
+      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4 text-body-sm text-light-on-surface-variant">
+        <span data-design-text-token="body-sm">Glitera Ceramic · Wholesale Order Management</span>
+        <span class="tabular-nums" data-design-text-token="body-sm">10 Dec 2026 · 14:30 CST</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Purchase Order Confirmation Modal -->
+  <div id="po-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-6 bg-light-scrim/50" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant w-full max-w-2xl p-6 flex flex-col gap-5">
+      <header class="flex items-start justify-between gap-4 border-b border-light-outline-variant pb-4">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-[24px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          <div class="flex flex-col gap-0.5">
+            <div class="flex items-center gap-2.5">
+              <h2 id="modal-title" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Purchase order PO-84921</h2>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                <span id="modal-status-text" class="font-label text-label-md" data-design-text-token="label-md">Ready to pick</span>
+              </span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Saved and queued for dispatch</p>
+          </div>
+        </div>
+        <button id="modal-close-x" type="button" aria-label="Close order details" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Order Metadata -->
+      <dl class="grid grid-cols-2 gap-4 bg-light-surface-container-low rounded-DEFAULT border border-light-outline-variant p-4">
+        <div class="flex flex-col gap-0.5">
+          <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Purchase company</dt>
+          <dd id="modal-company" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Glitera Ceramic Pvt. Ltd. (Morbi)</dd>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Party name</dt>
+          <dd id="modal-party" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Shree Ganesh Tiles &amp; Marbles</dd>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Order date</dt>
+          <dd id="modal-order-date" class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">2026-12-10</dd>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Estimated dispatch</dt>
+          <dd id="modal-dispatch-date" class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">2026-12-12</dd>
+        </div>
+      </dl>
+
+      <!-- Sizes, Quantities & Prices Table -->
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <tr>
+              <th scope="col" class="px-4 py-2.5 text-light-on-surface-variant font-label text-label-md"><span data-design-text-token="label-md">Size</span></th>
+              <th scope="col" class="px-4 py-2.5 text-light-on-surface-variant font-label text-label-md text-right"><span data-design-text-token="label-md">Quantity</span></th>
+              <th scope="col" class="px-4 py-2.5 text-light-on-surface-variant font-label text-label-md text-right"><span data-design-text-token="label-md">Price / box</span></th>
+              <th scope="col" class="px-4 py-2.5 text-light-on-surface-variant font-label text-label-md text-right"><span data-design-text-token="label-md">Line total</span></th>
+            </tr>
+          </thead>
+          <tbody id="modal-line-items" class="divide-y divide-light-outline-variant">
+          </tbody>
+          <tfoot class="bg-light-surface-container-low border-t border-light-outline-variant">
+            <tr>
+              <td class="px-4 py-3 font-title text-title-md text-light-on-surface"><span data-design-text-token="title-md">Total</span></td>
+              <td id="modal-total-qty" class="px-4 py-3 font-label text-label-lg text-light-on-surface text-right tabular-nums"><span data-design-text-token="label-lg">165 boxes</span></td>
+              <td class="px-4 py-3"></td>
+              <td id="modal-grand-total" class="px-4 py-3 font-headline text-title-lg text-light-primary text-right tabular-nums"><span data-design-text-token="title-lg">₹1,67,250.00</span></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <footer class="flex items-center justify-end gap-3 pt-2">
+        <button id="modal-close-btn" type="button" class="inline-flex items-center justify-center px-4 py-2 rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Close</span>
+        </button>
+        <a href="../orders-queue/OrdersQueue.html" class="inline-flex items-center justify-center px-4 py-2 rounded-DEFAULT bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">View in orders queue</span>
+        </a>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const companyInput = document.getElementById('purchase-company');
+      const partyInput = document.getElementById('party-name');
+      const statusInput = document.getElementById('order-status');
+      const orderDateInput = document.getElementById('order-date');
+      const dispatchDateInput = document.getElementById('dispatch-date');
+      const tbody = document.getElementById('line-items-tbody');
+      const addRowBtn = document.getElementById('add-size-row');
+      const form = document.getElementById('po-form');
+      const feedback = document.getElementById('save-feedback');
+      const modal = document.getElementById('po-modal');
+      const modalCloseX = document.getElementById('modal-close-x');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+
+      function formatINR(val) {
+        return '₹' + val.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function updateSummary() {
+        const rows = Array.from(tbody.querySelectorAll('.line-item-row'));
+        let totalQty = 0;
+        let grandTotal = 0;
+
+        rows.forEach(row => {
+          const qty = parseFloat(row.querySelector('.row-qty').value) || 0;
+          const price = parseFloat(row.querySelector('.row-price').value) || 0;
+          const lineTotal = qty * price;
+          row.querySelector('.row-total').textContent = formatINR(lineTotal);
+          totalQty += qty;
+          grandTotal += lineTotal;
+        });
+
+        document.getElementById('summary-company').textContent = companyInput.value || '—';
+        document.getElementById('summary-party').textContent = partyInput.value || '—';
+        document.getElementById('summary-status-text').textContent = statusInput.value;
+        document.getElementById('summary-sizes').textContent = rows.length + (rows.length === 1 ? ' line item' : ' line items');
+        document.getElementById('summary-qty').textContent = totalQty + ' boxes';
+        document.getElementById('summary-order-date').textContent = orderDateInput.value || '—';
+        document.getElementById('summary-dispatch-date').textContent = dispatchDateInput.value || '—';
+        document.getElementById('summary-total').textContent = formatINR(grandTotal);
+      }
+
+      function openModal() {
+        const rows = Array.from(tbody.querySelectorAll('.line-item-row'));
+        const modalBody = document.getElementById('modal-line-items');
+        modalBody.innerHTML = '';
+        let totalQty = 0;
+        let grandTotal = 0;
+
+        rows.forEach(row => {
+          const size = row.querySelector('.row-size').value;
+          const qty = parseFloat(row.querySelector('.row-qty').value) || 0;
+          const price = parseFloat(row.querySelector('.row-price').value) || 0;
+          const lineTotal = qty * price;
+          totalQty += qty;
+          grandTotal += lineTotal;
+
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td class="px-4 py-2.5 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">' + size + '</span></td>' +
+            '<td class="px-4 py-2.5 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">' + qty + ' boxes</span></td>' +
+            '<td class="px-4 py-2.5 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">' + formatINR(price) + '</span></td>' +
+            '<td class="px-4 py-2.5 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">' + formatINR(lineTotal) + '</span></td>';
+          modalBody.appendChild(tr);
+        });
+
+        document.getElementById('modal-company').textContent = companyInput.value || '—';
+        document.getElementById('modal-party').textContent = partyInput.value || '—';
+        document.getElementById('modal-status-text').textContent = statusInput.value;
+        document.getElementById('modal-order-date').textContent = orderDateInput.value || '—';
+        document.getElementById('modal-dispatch-date').textContent = dispatchDateInput.value || '—';
+        document.getElementById('modal-total-qty').textContent = totalQty + ' boxes';
+        document.getElementById('modal-grand-total').textContent = formatINR(grandTotal);
+
+        modal.classList.remove('hidden');
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+      }
+
+      function bindRowEvents(row) {
+        row.querySelectorAll('.row-size, .row-qty, .row-price').forEach(el => {
+          el.addEventListener('input', updateSummary);
+          el.addEventListener('change', updateSummary);
+        });
+        const removeBtn = row.querySelector('.remove-row');
+        if (removeBtn) {
+          removeBtn.addEventListener('click', function () {
+            if (tbody.querySelectorAll('.line-item-row').length > 1) {
+              row.remove();
+              updateSummary();
+            }
+          });
+        }
+      }
+
+      Array.from(tbody.querySelectorAll('.line-item-row')).forEach(bindRowEvents);
+
+      if (addRowBtn) {
+        addRowBtn.addEventListener('click', function () {
+          const tr = document.createElement('tr');
+          tr.className = 'line-item-row';
+          tr.innerHTML =
+            '<td class="px-4 py-2.5">' +
+              '<select aria-label="Tile size" class="row-size w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">' +
+                '<option value="600 × 600 mm">600 × 600 mm (Porcelain Floor)</option>' +
+                '<option value="800 × 1600 mm">800 × 1600 mm (Large Slab)</option>' +
+                '<option value="1200 × 1200 mm" selected>1200 × 1200 mm (Matte Tile)</option>' +
+                '<option value="300 × 600 mm">300 × 600 mm (Wall Ceramic)</option>' +
+              '</select>' +
+            '</td>' +
+            '<td class="px-4 py-2.5"><input type="number" min="1" value="60" aria-label="Quantity in boxes" class="row-qty w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary"></td>' +
+            '<td class="px-4 py-2.5"><input type="number" min="0" step="0.01" value="1120.00" aria-label="Price per box in INR" class="row-price w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1.5 text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary"></td>' +
+            '<td class="px-4 py-2.5 text-right font-body text-body-md text-light-on-surface tabular-nums"><span class="row-total" data-design-text-token="body-md">₹67,200.00</span></td>' +
+            '<td class="px-3 py-2.5 text-right"><button type="button" aria-label="Remove size row" class="remove-row inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-error transition-colors duration-state-change"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button></td>';
+          tbody.appendChild(tr);
+          bindRowEvents(tr);
+          updateSummary();
+        });
+      }
+
+      [companyInput, partyInput, statusInput, orderDateInput, dispatchDateInput].forEach(el => {
+        if (el) el.addEventListener('input', updateSummary);
+        if (el) el.addEventListener('change', updateSummary);
+      });
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          feedback.classList.remove('hidden');
+          openModal();
+        });
+      }
+
+      if (modalCloseX) modalCloseX.addEventListener('click', closeModal);
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeModal();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

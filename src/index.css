@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --color-success: #146C43;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #D1F2E1;
+  --color-on-success-container: #0A3622;
+
+  --color-warning: #9A5B00;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FFF0D6;
+  --color-on-warning-container: #4D2D00;
+
+  --color-light-primary: #22614F;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #3D7A67;
+  --color-light-on-primary-container: #CAFFEA;
+
+  --color-light-secondary: #4C635A;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #CCE5DA;
+  --color-light-on-secondary-container: #50675F;
+
+  --color-light-tertiary: #814640;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #9E5E57;
+  --color-light-on-tertiary-container: #FFF1EF;
+
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-on-error-container: #93000A;
+  --color-light-on-error-container: #93000A;
+
+  --color-light-background: #FCF9F8;
+  --color-light-on-background: #1B1C1C;
+  --color-light-surface: #FCF9F8;
+  --color-light-surface-dim: #DCD9D9;
+  --color-light-surface-bright: #FCF9F8;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F6F3F2;
+  --color-light-surface-container: #F0EDED;
+  --color-light-surface-container-high: #EAE7E7;
+  --color-light-surface-container-highest: #E4E2E1;
+  --color-light-on-surface: #1B1C1C;
+  --color-light-surface-variant: #DBE5DF;
+  --color-light-on-surface-variant: #404945;
+  --color-light-outline: #707974;
+  --color-light-outline-variant: #BFC9C3;
+  --color-light-inverse-surface: #303030;
+  --color-light-inverse-on-surface: #F3F0EF;
+  --color-light-inverse-primary: #95D3BD;
+  --color-light-shadow: #000000;
+  --color-light-scrim: #000000;
+
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 40px;
+  --spacing-page-margin: 32px;
+
+  --font-display: "Outfit", sans-serif;
+  --font-headline: "Outfit", sans-serif;
+  --font-title: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer utilities {
+  .text-display-lg {
+    font-size: 40px;
+    line-height: 48px;
+    letter-spacing: -0.5px;
+    font-weight: 700;
+  }
+  .text-headline-lg {
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: -0.25px;
+    font-weight: 600;
+  }
+  .text-headline-md {
+    font-size: 22px;
+    line-height: 28px;
+    letter-spacing: -0.15px;
+    font-weight: 600;
+  }
+  .text-title-lg {
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: 0px;
+    font-weight: 600;
+  }
+  .text-title-md {
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: 0px;
+    font-weight: 600;
+  }
+  .text-body-lg {
+    font-size: 15px;
+    line-height: 22px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-body-md {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-body-sm {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.1px;
+    font-weight: 400;
+  }
+  .text-label-lg {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.1px;
+    font-weight: 500;
+  }
+  .text-label-md {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+    font-weight: 500;
+  }
+  .text-label-sm {
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 0.3px;
+    font-weight: 500;
+  }
+  .text-mono-md {
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0px;
+    font-weight: 500;
+  }
+  .text-mono-sm {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .rounded-DEFAULT {
+    border-radius: 8px;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,474 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Detail &amp; Fulfillment — Meridian BioSupply</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c5f9ce648b7f8b04===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1F2E1',
+        'on-success-container': '#0A3622',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D6',
+        'on-warning-container': '#4D2D00',
+        'light-primary': '#22614F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#3D7A67',
+        'light-on-primary-container': '#CAFFEA',
+        'light-secondary': '#4C635A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE5DA',
+        'light-on-secondary-container': '#50675F',
+        'light-tertiary': '#814640',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#9E5E57',
+        'light-on-tertiary-container': '#FFF1EF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F8',
+        'light-on-background': '#1B1C1C',
+        'light-surface': '#FCF9F8',
+        'light-surface-dim': '#DCD9D9',
+        'light-surface-bright': '#FCF9F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3F2',
+        'light-surface-container': '#F0EDED',
+        'light-surface-container-high': '#EAE7E7',
+        'light-surface-container-highest': '#E4E2E1',
+        'light-on-surface': '#1B1C1C',
+        'light-surface-variant': '#DBE5DF',
+        'light-on-surface-variant': '#404945',
+        'light-outline': '#707974',
+        'light-outline-variant': '#BFC9C3',
+        'light-inverse-surface': '#303030',
+        'light-inverse-on-surface': '#F3F0EF',
+        'light-inverse-primary': '#95D3BD',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#95D3BD',
+        'dark-on-primary': '#00382B',
+        'dark-primary-container': '#3D7A67',
+        'dark-on-primary-container': '#CAFFEA',
+        'dark-secondary': '#B3CCC1',
+        'dark-on-secondary': '#1F352D',
+        'dark-secondary-container': '#3A5048',
+        'dark-on-secondary-container': '#A8C1B7',
+        'dark-tertiary': '#FFB4AB',
+        'dark-on-tertiary': '#52211D',
+        'dark-tertiary-container': '#9E5E57',
+        'dark-on-tertiary-container': '#FFF1EF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131313',
+        'dark-on-background': '#E4E2E1',
+        'dark-surface': '#131313',
+        'dark-surface-dim': '#131313',
+        'dark-surface-bright': '#393939',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1B1C1C',
+        'dark-surface-container': '#1F2020',
+        'dark-surface-container-high': '#2A2A2A',
+        'dark-surface-container-highest': '#353535',
+        'dark-on-surface': '#E4E2E1',
+        'dark-surface-variant': '#404945',
+        'dark-on-surface-variant': '#BFC9C3',
+        'dark-outline': '#89938E',
+        'dark-outline-variant': '#404945',
+        'dark-inverse-surface': '#E4E2E1',
+        'dark-inverse-on-surface': '#303030',
+        'dark-inverse-primary': '#2B6957',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Shared Top Navigation Shell -->
+    <header class="sticky top-0 z-30 h-14 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-xl">
+        <a href="../operations-dashboard/OperationsDashboard.html" class="flex items-center gap-2.5 text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="28" height="28" rx="6" fill="#003A3E"></rect>
+            <path d="M7 19V9L14 14L21 9V19" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="21" cy="9" r="2.5" fill="#FD6B36"></circle>
+          </svg>
+          <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Meridian BioSupply</span>
+        </a>
+
+        <nav aria-label="Primary" class="flex items-center gap-gutter-lg h-14">
+          <a href="../operations-dashboard/OperationsDashboard.html" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../orders-queue/OrdersQueue.html" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Orders</span>
+          </a>
+          <a href="OrderDetail.html" aria-current="page" class="h-full inline-flex items-center border-b-2 border-light-primary text-light-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Fulfillment</span>
+          </a>
+          <a href="#accounts" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Accounts</span>
+          </a>
+          <a href="#inventory" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Inventory</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <!-- COMPONENT: input-field-search -->
+        <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="relative flex items-center w-72">
+          <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search orders</span>
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search PO #, account, or SKU..." class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low pl-9 pr-3 py-1.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <div class="flex items-center gap-2 pl-2 border-l border-light-outline-variant">
+          <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md">
+            <span data-design-text-token="label-md">ER</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Elena Rostova</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Ops Lead</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-[1440px] w-full mx-auto px-page-margin py-gutter-xl flex-1 flex flex-col gap-gutter-xl">
+
+      <!-- Contextual Detail Header -->
+      <section class="flex flex-col gap-gutter-md">
+        <a href="../orders-queue/OrdersQueue.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-primary w-fit transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Back to orders queue</span>
+        </a>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+          <div class="flex flex-wrap items-center gap-3">
+            <h1 class="font-mono text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">PO-84920</h1>
+            <!-- COMPONENT: badge-status -->
+            <span id="po-stage-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant">
+              <span id="po-stage-text" class="font-label text-label-md" data-design-text-token="label-md">Ready to pick</span>
+            </span>
+            <!-- COMPONENT: badge-warning -->
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Cutoff 16:00 CST</span>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Print packing slip</span>
+            </button>
+
+            <!-- COMPONENT: button-primary -->
+            <button id="release-wave-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Release to picking wave</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 Key Attribute Cards -->
+      <section aria-label="Order attributes" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-5 flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Wholesale account</span>
+          <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Northside Diagnostics Lab</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Net-30 · Credit cleared</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-5 flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Carrier &amp; dock</span>
+          <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">FedEx Custom Critical</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Dock B · Cold-Chain Priority</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-5 flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Temperature spec</span>
+          <p class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">2–8°C Refrigerated</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Insulated gel + data logger</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-5 flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Order total</span>
+          <p class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">$14,820.00</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">24 cases · 4 SKUs allocated</p>
+        </article>
+      </section>
+
+      <!-- Main 2-Column Split: Line-Item Lot Allocation + Fulfillment Timeline -->
+      <section class="grid grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left: Line-Item Lot Allocation -->
+        <div class="col-span-12 lg:col-span-8 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-4">
+            <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Line-item lot allocation</h2>
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">100% allocated from Chicago Vault A</span>
+          </div>
+
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label text-label-md"><span data-design-text-token="label-md">SKU &amp; description</span></th>
+                  <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label text-label-md"><span data-design-text-token="label-md">Lot / Expiry</span></th>
+                  <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label text-label-md text-right"><span data-design-text-token="label-md">Allocated</span></th>
+                  <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label text-label-md"><span data-design-text-token="label-md">Status</span></th>
+                  <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label text-label-md text-right"><span data-design-text-token="label-md">Subtotal</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3.5">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">PCR Master Mix 2X (Case / 24 vials)</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">MB-RGT-402</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex flex-col">
+                      <span class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">LOT-2611A</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Exp 09/2027</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">8 / 8</span></td>
+                  <td class="px-4 py-3.5">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Allocated</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">$6,400.00</span></td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3.5">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Sterile Cryo Vials 2.0 mL (Case / 500)</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">MB-VIAL-118</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex flex-col">
+                      <span class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">LOT-2609C</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Exp 11/2028</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">6 / 6</span></td>
+                  <td class="px-4 py-3.5">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Allocated</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">$2,820.00</span></td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3.5">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">ELISA Assay Buffer Kit (Case / 12)</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">MB-BUF-205</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex flex-col">
+                      <span class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">LOT-2610B</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Exp 06/2027</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">6 / 6</span></td>
+                  <td class="px-4 py-3.5">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Allocated</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">$3,900.00</span></td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3.5">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Nitrile Lab Gloves — Size M (Case / 1000)</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">MB-PPE-089</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex flex-col">
+                      <span class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">LOT-2604D</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Exp 04/2029</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">4 / 4</span></td>
+                  <td class="px-4 py-3.5">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Allocated</span>
+                    </span>
+                  </td>
+                  <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface text-right tabular-nums"><span data-design-text-token="body-md">$1,700.00</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Fulfillment Timeline & Shipping Destination -->
+        <aside class="col-span-12 lg:col-span-4 flex flex-col gap-gutter-lg">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Fulfillment timeline</h2>
+
+            <ol class="flex flex-col gap-4">
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-success mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">PO received via EDI</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">10 Dec · 09:14 CST</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-success mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Net-30 credit cleared</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">10 Dec · 09:16 CST · Auto-approved</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-success mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Vault A lot allocation verified</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">10 Dec · 11:40 CST · 24 cases</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span id="wave-icon" class="material-symbols-outlined text-[20px] text-light-primary mt-0.5" aria-hidden="true">radio_button_checked</span>
+                <div class="flex flex-col">
+                  <span id="wave-title" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Awaiting picking wave release</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Target carrier cutoff: 16:00 CST</span>
+                </div>
+              </li>
+            </ol>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-low rounded-md border border-light-outline-variant p-6 flex flex-col gap-3">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Ship-to destination</h2>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+              Northside Diagnostics Lab — Receiving Bay 3<br>
+              2410 N Clybourn Ave, Chicago, IL 60614
+            </p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Receiving contact: Dr. Marcus Vance · (312) 555-0194
+            </p>
+          </article>
+        </aside>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low px-page-margin py-gutter-md">
+      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4 text-body-sm text-light-on-surface-variant">
+        <span data-design-text-token="body-sm">Meridian BioSupply · Chicago Cold-Chain Distribution Hub</span>
+        <span class="tabular-nums" data-design-text-token="body-sm">10 Dec 2026 · 14:30 CST</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('release-wave-btn');
+      const badge = document.getElementById('po-stage-badge');
+      const badgeText = document.getElementById('po-stage-text');
+      const waveTitle = document.getElementById('wave-title');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          badge.classList.remove('bg-light-surface-variant', 'text-light-on-surface-variant');
+          badge.classList.add('bg-success-container', 'text-on-success-container');
+          badgeText.textContent = 'In picking wave';
+          waveTitle.textContent = 'Released to picking wave #W-412';
+          btn.disabled = true;
+          btn.classList.add('opacity-60', 'cursor-not-allowed');
+          btn.querySelector('span').textContent = 'Released to wave #W-412';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

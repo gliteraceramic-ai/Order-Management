@@ -1,0 +1,6 @@
+{
+  "name": "Glitera Ceramic",
+  "description": "Wholesale purchase order management, fulfillment queue, and dispatch scheduling for Glitera Ceramic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

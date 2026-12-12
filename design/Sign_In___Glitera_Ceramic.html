@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Glitera Ceramic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c5f9ce648b7f8b04===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1F2E1',
+        'on-success-container': '#0A3622',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0D6',
+        'on-warning-container': '#4D2D00',
+        'light-primary': '#22614F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#3D7A67',
+        'light-on-primary-container': '#CAFFEA',
+        'light-secondary': '#4C635A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CCE5DA',
+        'light-on-secondary-container': '#50675F',
+        'light-tertiary': '#814640',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#9E5E57',
+        'light-on-tertiary-container': '#FFF1EF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F8',
+        'light-on-background': '#1B1C1C',
+        'light-surface': '#FCF9F8',
+        'light-surface-dim': '#DCD9D9',
+        'light-surface-bright': '#FCF9F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3F2',
+        'light-surface-container': '#F0EDED',
+        'light-surface-container-high': '#EAE7E7',
+        'light-surface-container-highest': '#E4E2E1',
+        'light-on-surface': '#1B1C1C',
+        'light-surface-variant': '#DBE5DF',
+        'light-on-surface-variant': '#404945',
+        'light-outline': '#707974',
+        'light-outline-variant': '#BFC9C3',
+        'light-inverse-surface': '#303030',
+        'light-inverse-on-surface': '#F3F0EF',
+        'light-inverse-primary': '#95D3BD',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#95D3BD',
+        'dark-on-primary': '#00382B',
+        'dark-primary-container': '#3D7A67',
+        'dark-on-primary-container': '#CAFFEA',
+        'dark-secondary': '#B3CCC1',
+        'dark-on-secondary': '#1F352D',
+        'dark-secondary-container': '#3A5048',
+        'dark-on-secondary-container': '#A8C1B7',
+        'dark-tertiary': '#FFB4AB',
+        'dark-on-tertiary': '#52211D',
+        'dark-tertiary-container': '#9E5E57',
+        'dark-on-tertiary-container': '#FFF1EF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131313',
+        'dark-on-background': '#E4E2E1',
+        'dark-surface': '#131313',
+        'dark-surface-dim': '#131313',
+        'dark-surface-bright': '#393939',
+        'dark-surface-container-lowest': '#0E0E0E',
+        'dark-surface-container-low': '#1B1C1C',
+        'dark-surface-container': '#1F2020',
+        'dark-surface-container-high': '#2A2A2A',
+        'dark-surface-container-highest': '#353535',
+        'dark-on-surface': '#E4E2E1',
+        'dark-surface-variant': '#404945',
+        'dark-on-surface-variant': '#BFC9C3',
+        'dark-outline': '#89938E',
+        'dark-outline-variant': '#404945',
+        'dark-inverse-surface': '#E4E2E1',
+        'dark-inverse-on-surface': '#303030',
+        'dark-inverse-primary': '#2B6957',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-screen flex flex-col items-center justify-center p-page-margin gap-gutter-lg bg-gradient-to-br from-light-surface via-light-surface-variant/60 to-light-primary/15 overflow-hidden">
+
+    <!-- Large Watermark Logo Behind Card -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBX6A7aLHcypxDimqvMtZiTvDkpNs4JXxLHoh83TZKQ4nB2Ulg9A6Blzn_7N_QQEjagZQprfBVNxmQTbHyiVWIGtGcRZch8c42tYTf5lnBud_mPNTKhVKC9Ur17k539FVuSesB1ISDftaiW-INj0nk-AQJ0tOYzN34YZ3IniXe7kvgUK9nWzBnyZwxwV_gnlEKJi_e3zbAmcAnK61i1UWQ8Qsl-l0LrwYcNac9COwYa-Sc1e7ek4A_DMWE" alt class="w-[880px] max-w-[85vw] h-auto object-contain opacity-10 select-none" data-stitch-original-src="0f43ad200deec8ae===../../uploads/glitera-logo-design-black-21907b.png">
+    </div>
+
+    <!-- Centered Auth Card -->
+    <main class="relative z-10 w-full max-w-md bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-8 flex flex-col gap-6">
+      <header class="flex flex-col items-start gap-4">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBX6A7aLHcypxDimqvMtZiTvDkpNs4JXxLHoh83TZKQ4nB2Ulg9A6Blzn_7N_QQEjagZQprfBVNxmQTbHyiVWIGtGcRZch8c42tYTf5lnBud_mPNTKhVKC9Ur17k539FVuSesB1ISDftaiW-INj0nk-AQJ0tOYzN34YZ3IniXe7kvgUK9nWzBnyZwxwV_gnlEKJi_e3zbAmcAnK61i1UWQ8Qsl-l0LrwYcNac9COwYa-Sc1e7ek4A_DMWE" alt="Glitera Ceramic" class="h-9 w-auto object-contain" data-stitch-original-src="0f43ad200deec8ae===../../uploads/glitera-logo-design-black-21907b.png">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">Sign in to Order Management</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Access wholesale purchase orders, dispatch schedules, and party accounts.
+          </p>
+        </div>
+      </header>
+
+      <form id="login-form" action="../operations-dashboard/OperationsDashboard.html" class="flex flex-col gap-5">
+        <!-- Email -->
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Work email</span>
+          <input id="login-email" type="email" autocomplete="email" value="elena.rostova@gliteraceramic.com" placeholder="you@gliteraceramic.com" required class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <!-- Password with reveal toggle -->
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="login-password" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Password</label>
+            <a href="#forgot-password" class="font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">Forgot password?</a>
+          </div>
+          <div class="relative flex items-center">
+            <input id="login-password" type="password" autocomplete="current-password" value="••••••••••••" placeholder="Enter your password" required class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest pl-3 pr-10 py-2 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <button id="toggle-password" type="button" aria-label="Show password" class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <span id="toggle-password-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Remember device -->
+        <label class="inline-flex items-center gap-2 cursor-pointer w-fit">
+          <input type="checkbox" checked class="rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Keep me signed in on this device</span>
+        </label>
+
+        <!-- Primary Sign In -->
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Sign in</span>
+        </button>
+      </form>
+    </main>
+
+    <footer class="relative z-10 text-center text-body-sm text-light-on-surface-variant">
+      <span data-design-text-token="body-sm">Glitera Ceramic · Wholesale Order Management</span>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const pwInput = document.getElementById('login-password');
+      const toggleBtn = document.getElementById('toggle-password');
+      const toggleIcon = document.getElementById('toggle-password-icon');
+      if (toggleBtn && pwInput) {
+        toggleBtn.addEventListener('click', function () {
+          const isPassword = pwInput.type === 'password';
+          pwInput.type = isPassword ? 'text' : 'password';
+          toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

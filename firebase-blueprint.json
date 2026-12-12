@@ -1,0 +1,529 @@
+{
+  "entities": {
+    "PurchaseOrder": {
+      "title": "PurchaseOrder",
+      "description": "Wholesale purchase order managed exclusively by the authorized Glitera Ceramic operator.",
+      "type": "object",
+      "properties": {
+        "poNumber": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^PO-[0-9]{4,10}$",
+          "description": "Unique purchase order number"
+        },
+        "purchaseCompany": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "accountName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "terms": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "creditStatus": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "tempClass": {
+          "type": "string",
+          "maxLength": 32,
+          "enum": ["2–8°C Cold", "Ambient", "Ceramic Pallet"]
+        },
+        "tempSpecTitle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "tempSpecDetail": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "cases": {
+          "type": "number"
+        },
+        "unitLabel": {
+          "type": "string",
+          "maxLength": 16,
+          "enum": ["cases", "boxes"]
+        },
+        "stage": {
+          "type": "string",
+          "maxLength": 32,
+          "enum": [
+            "Pending approval",
+            "Order received",
+            "Order placed",
+            "In production",
+            "Ready to pick",
+            "In picking wave",
+            "Packing",
+            "Credit hold",
+            "Lot short-ship",
+            "Dispatched"
+          ]
+        },
+        "carrierWindow": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "cutoffDisplay": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "cutoffUrgent": {
+          "type": "boolean"
+        },
+        "carrierName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "dockInfo": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "currency": {
+          "type": "string",
+          "maxLength": 8,
+          "enum": ["USD", "INR"]
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "orderDate": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "estimatedDispatchDate": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "vaultSource": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "shipToFacility": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "shipToAddress": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "shipToContact": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "exceptionSummary": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "waveCode": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "poNumber",
+        "purchaseCompany",
+        "accountName",
+        "location",
+        "terms",
+        "creditStatus",
+        "tempClass",
+        "tempSpecTitle",
+        "tempSpecDetail",
+        "cases",
+        "unitLabel",
+        "stage",
+        "carrierWindow",
+        "cutoffDisplay",
+        "cutoffUrgent",
+        "carrierName",
+        "dockInfo",
+        "currency",
+        "totalAmount",
+        "orderDate",
+        "estimatedDispatchDate",
+        "vaultSource",
+        "shipToFacility",
+        "shipToAddress",
+        "shipToContact",
+        "exceptionSummary",
+        "waveCode",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderLineItem": {
+      "title": "OrderLineItem",
+      "description": "Individual tile or cold-chain SKU line item belonging to a PurchaseOrder.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "sku": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lot": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "expiryOrBatch": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "allocatedQty": {
+          "type": "number"
+        },
+        "requestedQty": {
+          "type": "number"
+        },
+        "unitPrice": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 24,
+          "enum": ["Allocated", "Short-ship", "Pending"]
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderId",
+        "ownerId",
+        "name",
+        "sku",
+        "lot",
+        "expiryOrBatch",
+        "allocatedQty",
+        "requestedQty",
+        "unitPrice",
+        "status",
+        "subtotal",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderTimelineEvent": {
+      "title": "OrderTimelineEvent",
+      "description": "Chronological fulfillment event for a PurchaseOrder.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "detail": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 20,
+          "enum": ["completed", "active", "warning"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["orderId", "ownerId", "title", "detail", "status", "createdAt"]
+    },
+    "Party": {
+      "title": "Party",
+      "description": "Wholesale buyer party account owned exclusively by the authorized Glitera Ceramic operator.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "gst": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "segment": {
+          "type": "string",
+          "maxLength": 40,
+          "enum": ["Ceramic Wholesale", "Clinical & Cold-Chain", "Export Partner"]
+        },
+        "terms": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "creditLimit": {
+          "type": "number"
+        },
+        "creditUsed": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "maxLength": 8,
+          "enum": ["USD", "INR"]
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 24,
+          "enum": ["Active", "Credit hold"]
+        },
+        "primaryContact": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "activeOrdersCount": {
+          "type": "number"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "city",
+        "state",
+        "gst",
+        "segment",
+        "terms",
+        "creditLimit",
+        "creditUsed",
+        "currency",
+        "status",
+        "primaryContact",
+        "phone",
+        "activeOrdersCount",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PurchaseCompany": {
+      "title": "PurchaseCompany",
+      "description": "Purchase company / legal entity master record owned by the authorized operator.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "ownerId", "createdAt", "updatedAt"]
+    },
+    "LoadingPlant": {
+      "title": "LoadingPlant",
+      "description": "Loading plant master record owned by the authorized operator.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "ownerId", "createdAt", "updatedAt"]
+    },
+    "TileSizeMaster": {
+      "title": "TileSizeMaster",
+      "description": "Tile size & default box rate master record owned by the authorized operator.",
+      "type": "object",
+      "properties": {
+        "size": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "defaultPrice": {
+          "type": "number"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["size", "label", "sku", "defaultPrice", "ownerId", "createdAt", "updatedAt"]
+    },
+    "WorkspaceMeta": {
+      "title": "WorkspaceMeta",
+      "description": "Operator workspace metadata tracking PO counter and one-time seed sentinel.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "nextPoCounter": {
+          "type": "number"
+        },
+        "seeded": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "nextPoCounter", "seeded", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/purchaseOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/PurchaseOrder" },
+      "description": "Wholesale purchase orders owned by the authorized Glitera Ceramic operator."
+    },
+    "/purchaseOrders/{orderId}/lineItems/{lineItemId}": {
+      "schema": { "$ref": "#/entities/OrderLineItem" },
+      "description": "SKU line items belonging to a specific purchase order."
+    },
+    "/purchaseOrders/{orderId}/timeline/{eventId}": {
+      "schema": { "$ref": "#/entities/OrderTimelineEvent" },
+      "description": "Fulfillment timeline events belonging to a specific purchase order."
+    },
+    "/parties/{partyId}": {
+      "schema": { "$ref": "#/entities/Party" },
+      "description": "Wholesale buyer party accounts owned by the authorized operator."
+    },
+    "/purchaseCompanies/{companyId}": {
+      "schema": { "$ref": "#/entities/PurchaseCompany" },
+      "description": "Purchase company master records owned by the authorized operator."
+    },
+    "/loadingPlants/{plantId}": {
+      "schema": { "$ref": "#/entities/LoadingPlant" },
+      "description": "Loading plant master records owned by the authorized operator."
+    },
+    "/tileSizes/{tileId}": {
+      "schema": { "$ref": "#/entities/TileSizeMaster" },
+      "description": "Tile size & rate master records owned by the authorized operator."
+    },
+    "/workspaceMeta/{metaId}": {
+      "schema": { "$ref": "#/entities/WorkspaceMeta" },
+      "description": "Workspace sequence counter and seed sentinel owned by the authorized operator."
+    }
+  }
+}

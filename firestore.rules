@@ -1,0 +1,546 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Exclusive operator authorization: verified gliteraceramic@gmail.com only
+    function isAuthorizedOperator() {
+      return isSignedIn()
+        && request.auth.token.email == 'gliteraceramic@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isValidStage(val) {
+      return val is string && val.size() <= 32 && val in [
+        'Pending approval',
+        'Order received',
+        'Order placed',
+        'In production',
+        'Ready to pick',
+        'In picking wave',
+        'Packing',
+        'Credit hold',
+        'Lot short-ship',
+        'Dispatched'
+      ];
+    }
+
+    function isValidTempClass(val) {
+      return val is string && val.size() <= 32 && val in [
+        '2–8°C Cold',
+        'Ambient',
+        'Ceramic Pallet'
+      ];
+    }
+
+    function isValidUnitLabel(val) {
+      return val is string && val.size() <= 16 && val in ['cases', 'boxes'];
+    }
+
+    function isValidCurrency(val) {
+      return val is string && val.size() <= 8 && val in ['USD', 'INR'];
+    }
+
+    function isValidLineStatus(val) {
+      return val is string && val.size() <= 24 && val in ['Allocated', 'Short-ship', 'Pending'];
+    }
+
+    function isValidTimelineStatus(val) {
+      return val is string && val.size() <= 20 && val in ['completed', 'active', 'warning'];
+    }
+
+    function isValidPartySegment(val) {
+      return val is string && val.size() <= 40 && val in [
+        'Ceramic Wholesale',
+        'Clinical & Cold-Chain',
+        'Export Partner'
+      ];
+    }
+
+    function isValidPartyStatus(val) {
+      return val is string && val.size() <= 24 && val in ['Active', 'Credit hold'];
+    }
+
+    // Validation Blueprint: PurchaseOrder
+    function isValidPurchaseOrder(data) {
+      return data.keys().hasAll([
+          'poNumber', 'purchaseCompany', 'accountName', 'location', 'terms',
+          'creditStatus', 'tempClass', 'tempSpecTitle', 'tempSpecDetail',
+          'cases', 'unitLabel', 'stage', 'carrierWindow', 'cutoffDisplay',
+          'cutoffUrgent', 'carrierName', 'dockInfo', 'currency', 'totalAmount',
+          'orderDate', 'estimatedDispatchDate', 'vaultSource',
+          'shipToFacility', 'shipToAddress', 'shipToContact',
+          'exceptionSummary', 'waveCode', 'ownerId', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'poNumber', 'purchaseCompany', 'accountName', 'location', 'terms',
+          'creditStatus', 'tempClass', 'tempSpecTitle', 'tempSpecDetail',
+          'cases', 'unitLabel', 'stage', 'carrierWindow', 'cutoffDisplay',
+          'cutoffUrgent', 'carrierName', 'dockInfo', 'currency', 'totalAmount',
+          'orderDate', 'estimatedDispatchDate', 'vaultSource',
+          'shipToFacility', 'shipToAddress', 'shipToContact',
+          'exceptionSummary', 'waveCode', 'ownerId', 'createdAt', 'updatedAt'
+        ])
+        && data.poNumber is string && data.poNumber.size() <= 32 && data.poNumber.matches('^PO-[0-9]{4,10}$')
+        && data.purchaseCompany is string && data.purchaseCompany.size() > 0 && data.purchaseCompany.size() <= 120
+        && data.accountName is string && data.accountName.size() > 0 && data.accountName.size() <= 120
+        && data.location is string && data.location.size() <= 100
+        && data.terms is string && data.terms.size() <= 32
+        && data.creditStatus is string && data.creditStatus.size() <= 80
+        && isValidTempClass(data.tempClass)
+        && data.tempSpecTitle is string && data.tempSpecTitle.size() <= 80
+        && data.tempSpecDetail is string && data.tempSpecDetail.size() <= 120
+        && data.cases is number && data.cases >= 0
+        && isValidUnitLabel(data.unitLabel)
+        && isValidStage(data.stage)
+        && data.carrierWindow is string && data.carrierWindow.size() <= 60
+        && data.cutoffDisplay is string && data.cutoffDisplay.size() <= 60
+        && data.cutoffUrgent is bool
+        && data.carrierName is string && data.carrierName.size() <= 80
+        && data.dockInfo is string && data.dockInfo.size() <= 80
+        && isValidCurrency(data.currency)
+        && data.totalAmount is number && data.totalAmount >= 0
+        && data.orderDate is string && data.orderDate.size() <= 16
+        && data.estimatedDispatchDate is string && data.estimatedDispatchDate.size() <= 16
+        && data.vaultSource is string && data.vaultSource.size() <= 80
+        && data.shipToFacility is string && data.shipToFacility.size() <= 160
+        && data.shipToAddress is string && data.shipToAddress.size() <= 200
+        && data.shipToContact is string && data.shipToContact.size() <= 120
+        && data.exceptionSummary is string && data.exceptionSummary.size() <= 160
+        && data.waveCode is string && data.waveCode.size() <= 32
+        && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: OrderLineItem
+    function isValidLineItem(data, orderId) {
+      return data.keys().hasAll([
+          'orderId', 'ownerId', 'name', 'sku', 'lot', 'expiryOrBatch',
+          'allocatedQty', 'requestedQty', 'unitPrice', 'status', 'subtotal',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'orderId', 'ownerId', 'name', 'sku', 'lot', 'expiryOrBatch',
+          'allocatedQty', 'requestedQty', 'unitPrice', 'status', 'subtotal',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.orderId) && data.orderId == orderId
+        && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 160
+        && data.sku is string && data.sku.size() > 0 && data.sku.size() <= 40
+        && data.lot is string && data.lot.size() <= 40
+        && data.expiryOrBatch is string && data.expiryOrBatch.size() <= 60
+        && data.allocatedQty is number && data.allocatedQty >= 0
+        && data.requestedQty is number && data.requestedQty >= 0
+        && data.unitPrice is number && data.unitPrice >= 0
+        && isValidLineStatus(data.status)
+        && data.subtotal is number && data.subtotal >= 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: OrderTimelineEvent
+    function isValidTimelineEvent(data, orderId) {
+      return data.keys().hasAll(['orderId', 'ownerId', 'title', 'detail', 'status', 'createdAt'])
+        && data.keys().hasOnly(['orderId', 'ownerId', 'title', 'detail', 'status', 'createdAt'])
+        && isValidId(data.orderId) && data.orderId == orderId
+        && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 160
+        && data.detail is string && data.detail.size() <= 200
+        && isValidTimelineStatus(data.status)
+        && data.createdAt is timestamp;
+    }
+
+    // Validation Blueprint: Party
+    function isValidParty(data) {
+      return data.keys().hasAll([
+          'name', 'city', 'state', 'gst', 'segment', 'terms',
+          'creditLimit', 'creditUsed', 'currency', 'status',
+          'primaryContact', 'phone', 'activeOrdersCount',
+          'ownerId', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'city', 'state', 'gst', 'segment', 'terms',
+          'creditLimit', 'creditUsed', 'currency', 'status',
+          'primaryContact', 'phone', 'activeOrdersCount',
+          'ownerId', 'createdAt', 'updatedAt'
+        ])
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 120
+        && data.city is string && data.city.size() <= 100
+        && data.state is string && data.state.size() <= 80
+        && data.gst is string && data.gst.size() <= 20
+        && isValidPartySegment(data.segment)
+        && data.terms is string && data.terms.size() <= 32
+        && data.creditLimit is number && data.creditLimit >= 0
+        && data.creditUsed is number && data.creditUsed >= 0
+        && isValidCurrency(data.currency)
+        && isValidPartyStatus(data.status)
+        && data.primaryContact is string && data.primaryContact.size() <= 120
+        && data.phone is string && data.phone.size() <= 32
+        && data.activeOrdersCount is number && data.activeOrdersCount >= 0
+        && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: PurchaseCompany
+    function isValidPurchaseCompany(data) {
+      return data.keys().hasAll(['name', 'ownerId', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'ownerId', 'createdAt', 'updatedAt'])
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 140
+        && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: LoadingPlant
+    function isValidLoadingPlant(data) {
+      return data.keys().hasAll(['name', 'ownerId', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'ownerId', 'createdAt', 'updatedAt'])
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 140
+        && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: TileSizeMaster
+    function isValidTileSizeMaster(data) {
+      return data.keys().hasAll(['size', 'label', 'sku', 'defaultPrice', 'ownerId', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['size', 'label', 'sku', 'defaultPrice', 'ownerId', 'createdAt', 'updatedAt'])
+        && data.size is string && data.size.size() > 0 && data.size.size() <= 60
+        && data.label is string && data.label.size() > 0 && data.label.size() <= 160
+        && data.sku is string && data.sku.size() > 0 && data.sku.size() <= 40
+        && data.defaultPrice is number && data.defaultPrice >= 0
+        && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: WorkspaceMeta
+    function isValidWorkspaceMeta(data) {
+      return data.keys().hasAll(['ownerId', 'nextPoCounter', 'seeded', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'nextPoCounter', 'seeded', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.nextPoCounter is number && data.nextPoCounter >= 84921
+        && data.seeded is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Purchase Orders collection
+    match /purchaseOrders/{orderId} {
+      allow get: if isAuthorizedOperator()
+        && isValidId(orderId)
+        && existing().ownerId == request.auth.uid;
+
+      allow list: if isAuthorizedOperator()
+        && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isAuthorizedOperator()
+        && isValidId(orderId)
+        && isValidPurchaseOrder(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAuthorizedOperator()
+        && isValidId(orderId)
+        && isValidPurchaseOrder(incoming())
+        && existing().ownerId == request.auth.uid
+        && existing().stage != 'Dispatched'
+        && incoming().ownerId == existing().ownerId
+        && incoming().poNumber == existing().poNumber
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Release to picking wave
+          incoming().diff(existing()).affectedKeys().hasOnly(['stage', 'waveCode', 'updatedAt']) ||
+          // Action: Advance stage or clear credit hold
+          incoming().diff(existing()).affectedKeys().hasOnly(['stage', 'creditStatus', 'updatedAt']) ||
+          // Action: Edit order quantity / design while in Order received or Order placed
+          (
+            existing().stage in ['Order received', 'Order placed']
+            && incoming().diff(existing()).affectedKeys().hasOnly(['cases', 'totalAmount', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isAuthorizedOperator()
+        && isValidId(orderId)
+        && existing().ownerId == request.auth.uid;
+
+      // Master Gate subcollection: lineItems
+      match /lineItems/{lineItemId} {
+        allow get: if isAuthorizedOperator()
+          && isValidId(orderId)
+          && isValidId(lineItemId)
+          && existing().ownerId == request.auth.uid
+          && exists(/databases/$(database)/documents/purchaseOrders/$(orderId))
+          && get(/databases/$(database)/documents/purchaseOrders/$(orderId)).data.ownerId == request.auth.uid;
+
+        allow list: if isAuthorizedOperator()
+          && isValidId(orderId)
+          && resource.data.ownerId == request.auth.uid
+          && get(/databases/$(database)/documents/purchaseOrders/$(orderId)).data.ownerId == request.auth.uid;
+
+        allow create: if isAuthorizedOperator()
+          && isValidId(orderId)
+          && isValidId(lineItemId)
+          && isValidLineItem(incoming(), orderId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && existsAfter(/databases/$(database)/documents/purchaseOrders/$(orderId))
+          && getAfter(/databases/$(database)/documents/purchaseOrders/$(orderId)).data.ownerId == request.auth.uid;
+
+        allow update: if isAuthorizedOperator()
+          && isValidId(orderId)
+          && isValidId(lineItemId)
+          && isValidLineItem(incoming(), orderId)
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().orderId == existing().orderId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/purchaseOrders/$(orderId))
+          && get(/databases/$(database)/documents/purchaseOrders/$(orderId)).data.ownerId == request.auth.uid
+          && (
+            // Action: Update allocation status
+            incoming().diff(existing()).affectedKeys().hasOnly(['allocatedQty', 'status', 'updatedAt']) ||
+            // Action: Edit design/tile size, grade, and quantity while parent order is in Order received or Order placed
+            (
+              get(/databases/$(database)/documents/purchaseOrders/$(orderId)).data.stage in ['Order received', 'Order placed']
+              && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'sku', 'expiryOrBatch', 'allocatedQty', 'requestedQty', 'unitPrice', 'subtotal', 'updatedAt'])
+            )
+          );
+
+        allow delete: if isAuthorizedOperator()
+          && isValidId(orderId)
+          && isValidId(lineItemId)
+          && existing().ownerId == request.auth.uid
+          && exists(/databases/$(database)/documents/purchaseOrders/$(orderId))
+          && get(/databases/$(database)/documents/purchaseOrders/$(orderId)).data.ownerId == request.auth.uid;
+      }
+
+      // Master Gate subcollection: timeline
+      match /timeline/{eventId} {
+        allow get: if isAuthorizedOperator()
+          && isValidId(orderId)
+          && isValidId(eventId)
+          && existing().ownerId == request.auth.uid
+          && exists(/databases/$(database)/documents/purchaseOrders/$(orderId))
+          && get(/databases/$(database)/documents/purchaseOrders/$(orderId)).data.ownerId == request.auth.uid;
+
+        allow list: if isAuthorizedOperator()
+          && isValidId(orderId)
+          && resource.data.ownerId == request.auth.uid
+          && get(/databases/$(database)/documents/purchaseOrders/$(orderId)).data.ownerId == request.auth.uid;
+
+        allow create: if isAuthorizedOperator()
+          && isValidId(orderId)
+          && isValidId(eventId)
+          && isValidTimelineEvent(incoming(), orderId)
+          && incoming().createdAt == request.time
+          && existsAfter(/databases/$(database)/documents/purchaseOrders/$(orderId))
+          && getAfter(/databases/$(database)/documents/purchaseOrders/$(orderId)).data.ownerId == request.auth.uid;
+
+        allow update: if isAuthorizedOperator()
+          && isValidId(orderId)
+          && isValidId(eventId)
+          && isValidTimelineEvent(incoming(), orderId)
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().orderId == existing().orderId
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'detail', 'status'])
+          && exists(/databases/$(database)/documents/purchaseOrders/$(orderId))
+          && get(/databases/$(database)/documents/purchaseOrders/$(orderId)).data.ownerId == request.auth.uid;
+
+        allow delete: if isAuthorizedOperator()
+          && isValidId(orderId)
+          && isValidId(eventId)
+          && existing().ownerId == request.auth.uid
+          && exists(/databases/$(database)/documents/purchaseOrders/$(orderId))
+          && get(/databases/$(database)/documents/purchaseOrders/$(orderId)).data.ownerId == request.auth.uid;
+      }
+    }
+
+    // Wholesale buyer parties collection (PII isolated to verified owner)
+    match /parties/{partyId} {
+      allow get: if isAuthorizedOperator()
+        && isValidId(partyId)
+        && existing().ownerId == request.auth.uid;
+
+      allow list: if isAuthorizedOperator()
+        && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isAuthorizedOperator()
+        && isValidId(partyId)
+        && isValidParty(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAuthorizedOperator()
+        && isValidId(partyId)
+        && isValidParty(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Update party profile details
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'city', 'state', 'gst', 'segment', 'terms',
+            'creditLimit', 'creditUsed', 'currency', 'status',
+            'primaryContact', 'phone', 'activeOrdersCount', 'updatedAt'
+          ])
+        );
+
+      allow delete: if isAuthorizedOperator()
+        && isValidId(partyId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    // Purchase Companies master collection
+    match /purchaseCompanies/{companyId} {
+      allow get: if isAuthorizedOperator()
+        && isValidId(companyId)
+        && existing().ownerId == request.auth.uid;
+
+      allow list: if isAuthorizedOperator()
+        && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isAuthorizedOperator()
+        && isValidId(companyId)
+        && isValidPurchaseCompany(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAuthorizedOperator()
+        && isValidId(companyId)
+        && isValidPurchaseCompany(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Rename purchase company
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'updatedAt'])
+        );
+
+      allow delete: if isAuthorizedOperator()
+        && isValidId(companyId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    // Loading Plants master collection
+    match /loadingPlants/{plantId} {
+      allow get: if isAuthorizedOperator()
+        && isValidId(plantId)
+        && existing().ownerId == request.auth.uid;
+
+      allow list: if isAuthorizedOperator()
+        && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isAuthorizedOperator()
+        && isValidId(plantId)
+        && isValidLoadingPlant(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAuthorizedOperator()
+        && isValidId(plantId)
+        && isValidLoadingPlant(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Rename loading plant
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'updatedAt'])
+        );
+
+      allow delete: if isAuthorizedOperator()
+        && isValidId(plantId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    // Tile Sizes & Rates master collection
+    match /tileSizes/{tileId} {
+      allow get: if isAuthorizedOperator()
+        && isValidId(tileId)
+        && existing().ownerId == request.auth.uid;
+
+      allow list: if isAuthorizedOperator()
+        && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isAuthorizedOperator()
+        && isValidId(tileId)
+        && isValidTileSizeMaster(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAuthorizedOperator()
+        && isValidId(tileId)
+        && isValidTileSizeMaster(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Update tile size specification & rate
+          incoming().diff(existing()).affectedKeys().hasOnly(['size', 'label', 'sku', 'defaultPrice', 'updatedAt'])
+        );
+
+      allow delete: if isAuthorizedOperator()
+        && isValidId(tileId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    // Operator workspace metadata
+    match /workspaceMeta/{metaId} {
+      allow get: if isAuthorizedOperator()
+        && isValidId(metaId)
+        && existing().ownerId == request.auth.uid;
+
+      allow list: if isAuthorizedOperator()
+        && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isAuthorizedOperator()
+        && isValidId(metaId)
+        && isValidWorkspaceMeta(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAuthorizedOperator()
+        && isValidId(metaId)
+        && isValidWorkspaceMeta(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['nextPoCounter', 'seeded', 'updatedAt']);
+
+      allow delete: if false;
+    }
+  }
+}
