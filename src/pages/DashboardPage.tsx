@@ -518,7 +518,9 @@ export function DashboardPage() {
                     colSpan={7}
                     className="px-4 py-8 text-center font-body text-body-md text-light-on-surface-variant"
                   >
-                    No purchase orders match &ldquo;{globalSearch}&rdquo;.
+                    {globalSearch.trim()
+                      ? `No purchase orders match "${globalSearch}".`
+                      : 'No purchase orders yet.'}
                   </td>
                 </tr>
               ) : (

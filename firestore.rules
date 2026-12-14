@@ -520,7 +520,8 @@ service cloud.firestore {
     match /workspaceMeta/{metaId} {
       allow get: if isAuthorizedOperator()
         && isValidId(metaId)
-        && existing().ownerId == request.auth.uid;
+        && metaId == request.auth.uid
+        && (resource == null || existing().ownerId == request.auth.uid);
 
       allow list: if isAuthorizedOperator()
         && resource.data.ownerId == request.auth.uid;

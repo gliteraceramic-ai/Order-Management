@@ -33,13 +33,6 @@ import {
   writeBatch,
 } from 'firebase/firestore';
 import {
-  INITIAL_ACCOUNTS,
-  INITIAL_ORDERS,
-  LOADING_PLANTS,
-  PURCHASE_COMPANIES,
-  TILE_CATALOG,
-} from '../data/seedData';
-import {
   auth,
   AUTHORIZED_EMAIL,
   db,
@@ -58,12 +51,22 @@ import {
   UserSession,
 } from '../types/orders';
 
-const STORAGE_KEY_ORDERS = 'glitera_oms_orders_v1';
-const STORAGE_KEY_NEXT_PO = 'glitera_oms_next_po_v1';
-const STORAGE_KEY_PARTIES = 'glitera_oms_parties_v1';
-const STORAGE_KEY_COMPANIES = 'glitera_oms_purchase_companies_v1';
-const STORAGE_KEY_LOADING_PLANTS = 'glitera_oms_loading_plants_v1';
-const STORAGE_KEY_TILE_CATALOG = 'glitera_oms_tile_catalog_v1';
+const LEGACY_STORAGE_KEYS = [
+  'glitera_oms_orders_v1',
+  'glitera_oms_next_po_v1',
+  'glitera_oms_parties_v1',
+  'glitera_oms_purchase_companies_v1',
+  'glitera_oms_loading_plants_v1',
+  'glitera_oms_tile_catalog_v1',
+] as const;
+
+function clearLegacyLocalStorage() {
+  try {
+    LEGACY_STORAGE_KEYS.forEach((key) => localStorage.removeItem(key));
+  } catch {
+    // Ignore storage access errors
+  }
+}
 
 export interface CreatePurchaseOrderPayload {
   purchaseCompany: string;
@@ -133,7 +136,7 @@ interface OrdersContextValue {
   deleteTileSize: (sku: string) => void;
   selectedOrderId: string;
   selectOrder: (orderId: string) => void;
-  selectedOrder: PurchaseOrder;
+  selectedOrder: PurchaseOrder | null;
   queueStageFilter: StageFilterKey;
   setQueueStageFilter: (filter: StageFilterKey) => void;
   globalSearch: string;
@@ -143,7 +146,7 @@ interface OrdersContextValue {
   updateOrderItems: (orderId: string, items: UpdateOrderLineItemInput[]) => void;
   releaseToPickingWave: (orderIds: string[]) => string;
   advanceOrderStage: (orderId: string, nextStage: OrderStage) => void;
-  resetDemoData: () => void;
+  eraseAllData: () => Promise<void>;
   stageCounts: {
     all: number;
     orderReceived: number;
@@ -235,61 +238,91 @@ export function getStageCategory(stage: OrderStage): StageFilterKey | 'pending' 
   }
 }
 
-function normalizeOrderCurrency(order: PurchaseOrder): PurchaseOrder {
-  return {
-    ...order,
-    currency: 'INR',
-    creditStatus: order.creditStatus.replace(/\$/g, '₹'),
-    exceptionSummary: order.exceptionSummary?.replace(/\$/g, '₹'),
-    timeline: order.timeline.map((ev) => ({
-      ...ev,
-      detail: ev.detail.replace(/\$/g, '₹'),
-    })),
-  };
+async function deleteQueryInBatches(
+  collectionPath: string[],
+  ownerUid: string
+): Promise<void> {
+  const pathLabel = collectionPath.join('/');
+  const colRef = collection(db, collectionPath[0], ...collectionPath.slice(1));
+  while (true) {
+    const snap = await getDocs(
+      query(colRef, where('ownerId', '==', ownerUid), limit(200))
+    );
+    if (snap.empty) break;
+    const batch = writeBatch(db);
+    snap.docs.forEach((docSnap) => {
+      batch.delete(docSnap.ref);
+    });
+    try {
+      await batch.commit();
+    } catch (error) {
+      handleFirestoreError(error, OperationType.DELETE, pathLabel);
+    }
+  }
 }
 
-function loadStoredOrders(): PurchaseOrder[] {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY_ORDERS);
-    if (raw) {
-      const parsed = JSON.parse(raw) as PurchaseOrder[];
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        const now = new Date();
-        const currentYm = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-        const seedMap = new Map(INITIAL_ORDERS.map((o) => [o.id, o]));
-        return parsed.map((rawOrder) => {
-          const o = normalizeOrderCurrency(rawOrder);
-          if (currentYm !== '2026-12') {
-            const seed = seedMap.get(o.id);
-            if (seed && o.orderDate.startsWith('2026-12-')) {
-              return {
-                ...o,
-                orderDate: seed.orderDate,
-                estimatedDispatchDate: seed.estimatedDispatchDate,
-              };
-            }
-          }
-          return o;
-        });
-      }
-    }
-  } catch {
-    // Fallback to seed data
-  }
-  return INITIAL_ORDERS;
-}
+async function eraseAllFirestoreCollections(ownerUid: string): Promise<void> {
+  // 1. Delete purchase orders (subcollections first to satisfy parent exists() rule)
+  while (true) {
+    const ordersSnap = await getDocs(
+      query(
+        collection(db, 'purchaseOrders'),
+        where('ownerId', '==', ownerUid),
+        limit(50)
+      )
+    );
+    if (ordersSnap.empty) break;
 
-function loadStoredNextPo(): number {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY_NEXT_PO);
-    if (raw) {
-      const num = parseInt(raw, 10);
-      if (!Number.isNaN(num) && num >= 84921) return num;
+    for (const orderDoc of ordersSnap.docs) {
+      await deleteQueryInBatches(
+        ['purchaseOrders', orderDoc.id, 'lineItems'],
+        ownerUid
+      );
+      await deleteQueryInBatches(
+        ['purchaseOrders', orderDoc.id, 'timeline'],
+        ownerUid
+      );
     }
-  } catch {
-    // Fallback
+
+    const parentBatch = writeBatch(db);
+    ordersSnap.docs.forEach((orderDoc) => {
+      parentBatch.delete(orderDoc.ref);
+    });
+    try {
+      await parentBatch.commit();
+    } catch (error) {
+      handleFirestoreError(error, OperationType.DELETE, 'purchaseOrders');
+    }
   }
-  return 84921;
+
+  // 2. Delete all master & party collections
+  await deleteQueryInBatches(['parties'], ownerUid);
+  await deleteQueryInBatches(['purchaseCompanies'], ownerUid);
+  await deleteQueryInBatches(['loadingPlants'], ownerUid);
+  await deleteQueryInBatches(['tileSizes'], ownerUid);
+
+  // 3. Mark workspace as clean (seeded: false) and reset PO counter
+  const metaRef = doc(db, 'workspaceMeta', ownerUid);
+  try {
+    const metaSnap = await getDoc(metaRef);
+    if (metaSnap.exists()) {
+      await updateDoc(metaRef, {
+        nextPoCounter: 84921,
+        seeded: false,
+        updatedAt: serverTimestamp(),
+      });
+    } else {
+      await setDoc(metaRef, {
+        ownerId: ownerUid,
+        nextPoCounter: 84921,
+        seeded: false,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    }
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, `workspaceMeta/${ownerUid}`);
+  }
 }
 
 function buildUserSession(user: User): UserSession {
@@ -340,68 +373,14 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
   const [emailVerified, setEmailVerified] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
 
-  const [orders, setOrders] = useState<PurchaseOrder[]>(() => loadStoredOrders());
-  const [accounts, setAccounts] = useState<PartyAccount[]>(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY_PARTIES);
-      if (raw) {
-        const parsed = JSON.parse(raw) as PartyAccount[];
-        if (Array.isArray(parsed)) {
-          return parsed.map((acc) => ({ ...acc, currency: 'INR' }));
-        }
-      }
-    } catch {
-      // Fallback
-    }
-    return INITIAL_ACCOUNTS;
-  });
-  const [purchaseCompanies, setPurchaseCompanies] = useState<string[]>(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY_COMPANIES);
-      if (raw) {
-        const parsed = JSON.parse(raw) as string[];
-        if (Array.isArray(parsed)) {
-          return parsed;
-        }
-      }
-    } catch {
-      // Fallback
-    }
-    return PURCHASE_COMPANIES;
-  });
-  const [loadingPlants, setLoadingPlants] = useState<string[]>(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY_LOADING_PLANTS);
-      if (raw) {
-        const parsed = JSON.parse(raw) as string[];
-        if (Array.isArray(parsed)) {
-          return parsed;
-        }
-      }
-    } catch {
-      // Fallback
-    }
-    return LOADING_PLANTS;
-  });
-  const [tileCatalog, setTileCatalog] = useState<TileCatalogOption[]>(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY_TILE_CATALOG);
-      if (raw) {
-        const parsed = JSON.parse(raw) as TileCatalogOption[];
-        if (Array.isArray(parsed)) {
-          return parsed;
-        }
-      }
-    } catch {
-      // Fallback
-    }
-    return TILE_CATALOG;
-  });
-  const [nextPoCounter, setNextPoCounter] = useState<number>(() =>
-    loadStoredNextPo()
-  );
+  const [orders, setOrders] = useState<PurchaseOrder[]>([]);
+  const [accounts, setAccounts] = useState<PartyAccount[]>([]);
+  const [purchaseCompanies, setPurchaseCompanies] = useState<string[]>([]);
+  const [loadingPlants, setLoadingPlants] = useState<string[]>([]);
+  const [tileCatalog, setTileCatalog] = useState<TileCatalogOption[]>([]);
+  const [nextPoCounter, setNextPoCounter] = useState<number>(84921);
   const [activeView, setActiveView] = useState<AppView>('dashboard');
-  const [selectedOrderId, setSelectedOrderId] = useState<string>('PO-84920');
+  const [selectedOrderId, setSelectedOrderId] = useState<string>('');
   const [queueStageFilter, setQueueStageFilter] = useState<StageFilterKey>('all');
   const [globalSearch, setGlobalSearch] = useState<string>('');
   const [printDocRequest, setPrintDocRequest] =
@@ -414,12 +393,11 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
   const ordersRef = useRef<PurchaseOrder[]>(orders);
 
   useEffect(() => {
+    clearLegacyLocalStorage();
+  }, []);
+
+  useEffect(() => {
     accountsRef.current = accounts;
-    try {
-      localStorage.setItem(STORAGE_KEY_PARTIES, JSON.stringify(accounts));
-    } catch {
-      // Ignore storage quota errors
-    }
   }, [accounts]);
 
   const addParty = useCallback(
@@ -496,29 +474,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY_COMPANIES, JSON.stringify(purchaseCompanies));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [purchaseCompanies]);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY_LOADING_PLANTS, JSON.stringify(loadingPlants));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [loadingPlants]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY_TILE_CATALOG, JSON.stringify(tileCatalog));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [tileCatalog]);
 
   const addPurchaseCompany = useCallback((rawName: string) => {
     const name = clampStr(rawName, 140);
@@ -889,12 +845,22 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
     let cancelled = false;
 
     async function loadFromFirestore(ownerUid: string) {
+      let needsCleanSlate = true;
       try {
         const metaRef = doc(db, 'workspaceMeta', ownerUid);
         const metaSnap = await getDoc(metaRef);
         if (!cancelled && metaSnap.exists()) {
-          const metaData = metaSnap.data() as { nextPoCounter?: number };
-          if (typeof metaData.nextPoCounter === 'number' && metaData.nextPoCounter >= 84921) {
+          const metaData = metaSnap.data() as {
+            nextPoCounter?: number;
+            seeded?: boolean;
+          };
+          if (metaData.seeded === false) {
+            needsCleanSlate = false;
+          }
+          if (
+            typeof metaData.nextPoCounter === 'number' &&
+            metaData.nextPoCounter >= 84921
+          ) {
             setNextPoCounter(metaData.nextPoCounter);
           }
         }
@@ -902,14 +868,35 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
         handleFirestoreError(error, OperationType.GET, `workspaceMeta/${ownerUid}`);
       }
 
+      // One-time erase of prior data so the project starts completely clean
+      if (needsCleanSlate) {
+        await eraseAllFirestoreCollections(ownerUid);
+        if (!cancelled) {
+          companyDocIdsRef.current.clear();
+          plantDocIdsRef.current.clear();
+          tileDocIdsRef.current.clear();
+          ordersRef.current = [];
+          accountsRef.current = [];
+          setOrders([]);
+          setAccounts([]);
+          setPurchaseCompanies([]);
+          setLoadingPlants([]);
+          setTileCatalog([]);
+          setSelectedOrderId('');
+          setNextPoCounter(84921);
+          clearLegacyLocalStorage();
+        }
+        return;
+      }
+
       try {
         const ordersQuery = query(
           collection(db, 'purchaseOrders'),
           where('ownerId', '==', ownerUid),
-          limit(50)
+          limit(200)
         );
         const snap = await getDocs(ordersQuery);
-        if (cancelled || snap.empty) return;
+        if (cancelled) return;
 
         const loaded: PurchaseOrder[] = await Promise.all(
           snap.docs.map(async (orderDoc) => {
@@ -1013,12 +1000,8 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
           })
         );
 
-        if (!cancelled && loaded.length > 0) {
-          // Merge cloud orders ahead of local seed orders without duplicates
-          setOrders((prev) => {
-            const cloudIds = new Set(loaded.map((o) => o.id));
-            return [...loaded, ...prev.filter((o) => !cloudIds.has(o.id))];
-          });
+        if (!cancelled) {
+          setOrders(loaded);
         }
       } catch (error) {
         handleFirestoreError(error, OperationType.LIST, 'purchaseOrders');
@@ -1033,7 +1016,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
             limit(200)
           )
         );
-        if (!cancelled && !partiesSnap.empty) {
+        if (!cancelled) {
           const cloudParties: PartyAccount[] = partiesSnap.docs.map((partyDoc) => {
             const d = partyDoc.data() as Record<string, unknown>;
             return {
@@ -1054,10 +1037,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
               activeOrdersCount: Number(d.activeOrdersCount || 0),
             };
           });
-          setAccounts((prev) => {
-            const cloudIds = new Set(cloudParties.map((p) => p.id));
-            return [...cloudParties, ...prev.filter((p) => !cloudIds.has(p.id))];
-          });
+          setAccounts(cloudParties);
         }
       } catch (error) {
         handleFirestoreError(error, OperationType.LIST, 'parties');
@@ -1072,7 +1052,8 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
             limit(200)
           )
         );
-        if (!cancelled && !companiesSnap.empty) {
+        if (!cancelled) {
+          companyDocIdsRef.current.clear();
           const cloudCompanies: string[] = [];
           companiesSnap.docs.forEach((companyDoc) => {
             const d = companyDoc.data() as Record<string, unknown>;
@@ -1082,15 +1063,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
               cloudCompanies.push(name);
             }
           });
-          if (cloudCompanies.length > 0) {
-            setPurchaseCompanies((prev) => {
-              const merged = [...prev];
-              cloudCompanies.forEach((c) => {
-                if (!merged.includes(c)) merged.push(c);
-              });
-              return merged;
-            });
-          }
+          setPurchaseCompanies(cloudCompanies);
         }
       } catch (error) {
         handleFirestoreError(error, OperationType.LIST, 'purchaseCompanies');
@@ -1105,7 +1078,8 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
             limit(200)
           )
         );
-        if (!cancelled && !plantsSnap.empty) {
+        if (!cancelled) {
+          plantDocIdsRef.current.clear();
           const cloudPlants: string[] = [];
           plantsSnap.docs.forEach((plantDoc) => {
             const d = plantDoc.data() as Record<string, unknown>;
@@ -1115,15 +1089,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
               cloudPlants.push(name);
             }
           });
-          if (cloudPlants.length > 0) {
-            setLoadingPlants((prev) => {
-              const merged = [...prev];
-              cloudPlants.forEach((p) => {
-                if (!merged.includes(p)) merged.push(p);
-              });
-              return merged;
-            });
-          }
+          setLoadingPlants(cloudPlants);
         }
       } catch (error) {
         handleFirestoreError(error, OperationType.LIST, 'loadingPlants');
@@ -1138,7 +1104,8 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
             limit(200)
           )
         );
-        if (!cancelled && !tilesSnap.empty) {
+        if (!cancelled) {
+          tileDocIdsRef.current.clear();
           const cloudTiles: TileCatalogOption[] = [];
           tilesSnap.docs.forEach((tileDoc) => {
             const d = tileDoc.data() as Record<string, unknown>;
@@ -1154,12 +1121,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
               });
             }
           });
-          if (cloudTiles.length > 0) {
-            setTileCatalog((prev) => {
-              const cloudSkus = new Set(cloudTiles.map((t) => t.sku));
-              return [...prev.filter((t) => !cloudSkus.has(t.sku)), ...cloudTiles];
-            });
-          }
+          setTileCatalog(cloudTiles);
         }
       } catch (error) {
         handleFirestoreError(error, OperationType.LIST, 'tileSizes');
@@ -1175,20 +1137,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     ordersRef.current = orders;
-    try {
-      localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(orders));
-    } catch {
-      // Ignore storage quota errors
-    }
   }, [orders]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY_NEXT_PO, String(nextPoCounter));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [nextPoCounter]);
 
   const signIn = useCallback(
     async (
@@ -1282,6 +1231,12 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
     setSession(null);
     setFirebaseUser(null);
     setEmailVerified(false);
+    setOrders([]);
+    setAccounts([]);
+    setPurchaseCompanies([]);
+    setLoadingPlants([]);
+    setTileCatalog([]);
+    setSelectedOrderId('');
   }, []);
 
   const navigate = useCallback(
@@ -1311,7 +1266,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
     return (
       orders.find((o) => o.id === selectedOrderId) ||
       orders[0] ||
-      INITIAL_ORDERS[0]
+      null
     );
   }, [orders, selectedOrderId]);
 
@@ -1427,7 +1382,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
         if (existingMeta.exists()) {
           await updateDoc(metaRef, {
             nextPoCounter: nextCounterValue,
-            seeded: true,
+            seeded: false,
             updatedAt: serverTimestamp(),
           });
         } else {
@@ -1435,7 +1390,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
           metaBatch.set(metaRef, {
             ownerId: uid,
             nextPoCounter: nextCounterValue,
-            seeded: true,
+            seeded: false,
             createdAt: serverTimestamp(),
             updatedAt: serverTimestamp(),
           });
@@ -1862,17 +1817,26 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
     [nextPoCounter, persistOrderToFirestore, tileCatalog]
   );
 
-  const resetDemoData = useCallback(() => {
-    setOrders(INITIAL_ORDERS);
+  const eraseAllData = useCallback(async () => {
+    companyDocIdsRef.current.clear();
+    plantDocIdsRef.current.clear();
+    tileDocIdsRef.current.clear();
+    ordersRef.current = [];
+    accountsRef.current = [];
+    setOrders([]);
+    setAccounts([]);
+    setPurchaseCompanies([]);
+    setLoadingPlants([]);
+    setTileCatalog([]);
     setNextPoCounter(84921);
-    setSelectedOrderId('PO-84920');
+    setSelectedOrderId('');
     setQueueStageFilter('all');
     setGlobalSearch('');
-    try {
-      localStorage.setItem(STORAGE_KEY_ORDERS, JSON.stringify(INITIAL_ORDERS));
-      localStorage.setItem(STORAGE_KEY_NEXT_PO, '84921');
-    } catch {
-      // Ignore
+    clearLegacyLocalStorage();
+
+    const uid = auth.currentUser?.uid;
+    if (uid && auth.currentUser?.emailVerified) {
+      await eraseAllFirestoreCollections(uid);
     }
   }, []);
 
@@ -1966,7 +1930,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
     updateOrderItems,
     releaseToPickingWave,
     advanceOrderStage,
-    resetDemoData,
+    eraseAllData,
     stageCounts,
     printDocRequest,
     openPrintDoc,

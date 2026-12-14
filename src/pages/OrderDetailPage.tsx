@@ -40,6 +40,35 @@ export function OrderDetailPage() {
   } = useOrders();
 
   const order = selectedOrder;
+  if (!order) {
+    return (
+      <main className="max-w-[1440px] w-full mx-auto px-4 md:px-page-margin py-gutter-xl flex-1 flex flex-col items-center justify-center gap-4 text-center">
+        <p className="font-headline text-title-lg text-light-on-surface">
+          No purchase order selected
+        </p>
+        <p className="font-body text-body-md text-light-on-surface-variant max-w-md">
+          Create your first purchase order to view fulfillment details and print documents.
+        </p>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => navigate('orders', { stageFilter: 'all' })}
+            className="px-4 py-2 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low cursor-pointer"
+          >
+            Back to orders
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('create-po')}
+            className="px-4 py-2 rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container cursor-pointer"
+          >
+            Create purchase order
+          </button>
+        </div>
+      </main>
+    );
+  }
+
   const currentStageIndex = getTimelineStageIndex(order.stage);
 
   const renderPrimaryAction = () => {
