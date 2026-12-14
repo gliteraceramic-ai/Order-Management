@@ -10,11 +10,12 @@ import React, {
 import {
   browserLocalPersistence,
   browserSessionPersistence,
+  GoogleAuthProvider,
   onAuthStateChanged,
-  sendEmailVerification,
   sendPasswordResetEmail,
   setPersistence,
   signInWithEmailAndPassword,
+  signInWithPopup,
   signOut as firebaseSignOut,
   User,
 } from 'firebase/auth';
@@ -25,6 +26,7 @@ import {
   getDoc,
   getDocs,
   limit,
+  onSnapshot,
   query,
   serverTimestamp,
   setDoc,
@@ -101,16 +103,14 @@ interface AuthResult {
 interface OrdersContextValue {
   authReady: boolean;
   session: UserSession | null;
-  emailVerified: boolean;
   authError: string | null;
   signIn: (
     email: string,
     password: string,
     rememberDevice: boolean
   ) => Promise<AuthResult>;
+  signInWithGoogle: () => Promise<AuthResult>;
   sendPasswordReset: (email: string) => Promise<AuthResult>;
-  sendVerification: () => Promise<AuthResult>;
-  refreshVerificationStatus: () => Promise<boolean>;
   signOut: () => Promise<void>;
   activeView: AppView;
   navigate: (
@@ -370,7 +370,6 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
   const [authReady, setAuthReady] = useState(false);
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
   const [session, setSession] = useState<UserSession | null>(null);
-  const [emailVerified, setEmailVerified] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
 
   const [orders, setOrders] = useState<PurchaseOrder[]>([]);
@@ -412,7 +411,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
       setAccounts((prev) => [newParty, ...prev]);
 
       const uid = auth.currentUser?.uid;
-      if (uid && auth.currentUser?.emailVerified) {
+      if (uid) {
         const ref = doc(db, 'parties', newParty.id);
         void (async () => {
           try {
@@ -436,16 +435,11 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
       );
 
       const uid = auth.currentUser?.uid;
-      if (uid && auth.currentUser?.emailVerified && mergedParty) {
+      if (uid && mergedParty) {
         const ref = doc(db, 'parties', id);
         void (async () => {
           try {
-            const snap = await getDoc(ref);
-            if (snap.exists()) {
-              await updateDoc(ref, buildPartyFirestorePayload(mergedParty, uid, false));
-            } else {
-              await setDoc(ref, buildPartyFirestorePayload(mergedParty, uid, true));
-            }
+            await updateDoc(ref, buildPartyFirestorePayload(mergedParty, uid, false));
           } catch (error) {
             handleFirestoreError(error, OperationType.UPDATE, `parties/${id}`);
           }
@@ -459,14 +453,11 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
     setAccounts((prev) => prev.filter((acc) => acc.id !== id));
 
     const uid = auth.currentUser?.uid;
-    if (uid && auth.currentUser?.emailVerified) {
+    if (uid) {
       const ref = doc(db, 'parties', id);
       void (async () => {
         try {
-          const snap = await getDoc(ref);
-          if (snap.exists()) {
-            await deleteDoc(ref);
-          }
+          await deleteDoc(ref);
         } catch (error) {
           handleFirestoreError(error, OperationType.DELETE, `parties/${id}`);
         }
@@ -484,7 +475,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
     );
 
     const uid = auth.currentUser?.uid;
-    if (uid && auth.currentUser?.emailVerified) {
+    if (uid) {
       const docId = `cmp-${Date.now()}`;
       companyDocIdsRef.current.set(name, docId);
       const ref = doc(db, 'purchaseCompanies', docId);
@@ -511,7 +502,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
     );
 
     const uid = auth.currentUser?.uid;
-    if (uid && auth.currentUser?.emailVerified) {
+    if (uid) {
       const existingDocId = companyDocIdsRef.current.get(oldName);
       if (existingDocId) {
         companyDocIdsRef.current.delete(oldName);
@@ -559,7 +550,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
     setPurchaseCompanies((prev) => prev.filter((c) => c !== name));
 
     const uid = auth.currentUser?.uid;
-    if (uid && auth.currentUser?.emailVerified) {
+    if (uid) {
       const existingDocId = companyDocIdsRef.current.get(name);
       if (existingDocId) {
         companyDocIdsRef.current.delete(name);
@@ -587,7 +578,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
     );
 
     const uid = auth.currentUser?.uid;
-    if (uid && auth.currentUser?.emailVerified) {
+    if (uid) {
       const docId = `plt-${Date.now()}`;
       plantDocIdsRef.current.set(name, docId);
       const ref = doc(db, 'loadingPlants', docId);
@@ -614,7 +605,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
     );
 
     const uid = auth.currentUser?.uid;
-    if (uid && auth.currentUser?.emailVerified) {
+    if (uid) {
       const existingDocId = plantDocIdsRef.current.get(oldName);
       if (existingDocId) {
         plantDocIdsRef.current.delete(oldName);
@@ -662,7 +653,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
     setLoadingPlants((prev) => prev.filter((p) => p !== name));
 
     const uid = auth.currentUser?.uid;
-    if (uid && auth.currentUser?.emailVerified) {
+    if (uid) {
       const existingDocId = plantDocIdsRef.current.get(name);
       if (existingDocId) {
         plantDocIdsRef.current.delete(name);
@@ -692,7 +683,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
     setTileCatalog((prev) => [...prev, sanitized]);
 
     const uid = auth.currentUser?.uid;
-    if (uid && auth.currentUser?.emailVerified) {
+    if (uid) {
       const docId = `tile-${Date.now()}`;
       tileDocIdsRef.current.set(sanitized.sku, docId);
       const ref = doc(db, 'tileSizes', docId);
@@ -727,7 +718,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
       );
 
       const uid = auth.currentUser?.uid;
-      if (uid && auth.currentUser?.emailVerified) {
+      if (uid) {
         const existingDocId = tileDocIdsRef.current.get(originalSku);
         if (existingDocId) {
           tileDocIdsRef.current.delete(originalSku);
@@ -783,7 +774,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
     setTileCatalog((prev) => prev.filter((t) => t.sku !== sku));
 
     const uid = auth.currentUser?.uid;
-    if (uid && auth.currentUser?.emailVerified) {
+    if (uid) {
       const existingDocId = tileDocIdsRef.current.get(sku);
       if (existingDocId) {
         tileDocIdsRef.current.delete(sku);
@@ -809,7 +800,6 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
       if (!user) {
         setFirebaseUser(null);
         setSession(null);
-        setEmailVerified(false);
         setAuthReady(true);
         return;
       }
@@ -819,7 +809,6 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
         void firebaseSignOut(auth);
         setFirebaseUser(null);
         setSession(null);
-        setEmailVerified(false);
         setAuthError(
           `Access denied. Only ${AUTHORIZED_EMAIL} is authorized to sign in.`
         );
@@ -829,7 +818,6 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
 
       setAuthError(null);
       setFirebaseUser(user);
-      setEmailVerified(Boolean(user.emailVerified));
       setSession(buildUserSession(user));
       setAuthReady(true);
     });
@@ -837,26 +825,39 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
     return unsubscribe;
   }, []);
 
-  // Load persisted orders from Firestore once the exclusive operator is verified
+  // Real-time Firestore sync across all collections once the authorized operator is signed in
   useEffect(() => {
     const uid = firebaseUser?.uid;
-    if (!authReady || !uid || !emailVerified) return;
+    if (!authReady || !uid) return;
 
     let cancelled = false;
+    let ordersHydrationSeq = 0;
 
-    async function loadFromFirestore(ownerUid: string) {
-      let needsCleanSlate = true;
+    const toTimestampMs = (val: unknown): number | undefined => {
+      if (!val) return undefined;
+      if (typeof val === 'number') return val;
+      if (
+        typeof val === 'object' &&
+        'toMillis' in val &&
+        typeof (val as { toMillis: unknown }).toMillis === 'function'
+      ) {
+        return (val as { toMillis: () => number }).toMillis();
+      }
+      if (val instanceof Date) return val.getTime();
+      if (typeof val === 'string') {
+        const parsed = Date.parse(val);
+        return Number.isNaN(parsed) ? undefined : parsed;
+      }
+      return undefined;
+    };
+
+    // Load workspace sequence counter once
+    void (async () => {
       try {
-        const metaRef = doc(db, 'workspaceMeta', ownerUid);
+        const metaRef = doc(db, 'workspaceMeta', uid);
         const metaSnap = await getDoc(metaRef);
         if (!cancelled && metaSnap.exists()) {
-          const metaData = metaSnap.data() as {
-            nextPoCounter?: number;
-            seeded?: boolean;
-          };
-          if (metaData.seeded === false) {
-            needsCleanSlate = false;
-          }
+          const metaData = metaSnap.data() as { nextPoCounter?: number };
           if (
             typeof metaData.nextPoCounter === 'number' &&
             metaData.nextPoCounter >= 84921
@@ -865,275 +866,264 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
           }
         }
       } catch (error) {
-        handleFirestoreError(error, OperationType.GET, `workspaceMeta/${ownerUid}`);
+        handleFirestoreError(error, OperationType.GET, `workspaceMeta/${uid}`);
       }
+    })();
 
-      // One-time erase of prior data so the project starts completely clean
-      if (needsCleanSlate) {
-        await eraseAllFirestoreCollections(ownerUid);
-        if (!cancelled) {
-          companyDocIdsRef.current.clear();
-          plantDocIdsRef.current.clear();
-          tileDocIdsRef.current.clear();
-          ordersRef.current = [];
-          accountsRef.current = [];
-          setOrders([]);
-          setAccounts([]);
-          setPurchaseCompanies([]);
-          setLoadingPlants([]);
-          setTileCatalog([]);
-          setSelectedOrderId('');
-          setNextPoCounter(84921);
-          clearLegacyLocalStorage();
-        }
-        return;
-      }
+    // 1. Live Purchase Orders listener (hydrating lineItems & timeline subcollections)
+    const unsubOrders = onSnapshot(
+      query(
+        collection(db, 'purchaseOrders'),
+        where('ownerId', '==', uid),
+        limit(200)
+      ),
+      (snap) => {
+        const seq = ++ordersHydrationSeq;
+        void (async () => {
+          try {
+            const loaded: PurchaseOrder[] = await Promise.all(
+              snap.docs.map(async (orderDoc) => {
+                const d = orderDoc.data() as Record<string, unknown>;
+                const orderId = orderDoc.id;
 
-      try {
-        const ordersQuery = query(
-          collection(db, 'purchaseOrders'),
-          where('ownerId', '==', ownerUid),
-          limit(200)
-        );
-        const snap = await getDocs(ordersQuery);
-        if (cancelled) return;
+                const [liSnap, tlSnap] = await Promise.all([
+                  getDocs(
+                    query(
+                      collection(db, 'purchaseOrders', orderId, 'lineItems'),
+                      where('ownerId', '==', uid),
+                      limit(50)
+                    )
+                  ),
+                  getDocs(
+                    query(
+                      collection(db, 'purchaseOrders', orderId, 'timeline'),
+                      where('ownerId', '==', uid),
+                      limit(30)
+                    )
+                  ),
+                ]);
 
-        const loaded: PurchaseOrder[] = await Promise.all(
-          snap.docs.map(async (orderDoc) => {
-            const d = orderDoc.data() as Record<string, unknown>;
-            const orderId = orderDoc.id;
+                const lineItems: OrderLineItem[] = liSnap.docs.map((itemDoc) => {
+                  const li = itemDoc.data() as Record<string, unknown>;
+                  return {
+                    id: itemDoc.id,
+                    name: String(li.name || ''),
+                    sku: String(li.sku || ''),
+                    lot: String(li.lot || ''),
+                    expiryOrBatch: String(li.expiryOrBatch || ''),
+                    allocatedQty: Number(li.allocatedQty || 0),
+                    requestedQty: Number(li.requestedQty || 0),
+                    unitPrice: Number(li.unitPrice || 0),
+                    status: (li.status as OrderLineItem['status']) || 'Allocated',
+                    subtotal: Number(li.subtotal || 0),
+                  };
+                });
 
-            const liSnap = await getDocs(
-              query(
-                collection(db, 'purchaseOrders', orderId, 'lineItems'),
-                where('ownerId', '==', ownerUid),
-                limit(50)
-              )
+                const timelineWithTs = tlSnap.docs.map((evDoc) => {
+                  const ev = evDoc.data() as Record<string, unknown>;
+                  return {
+                    id: evDoc.id,
+                    title: String(ev.title || ''),
+                    detail: String(ev.detail || ''),
+                    status:
+                      (ev.status as 'completed' | 'active' | 'warning') ||
+                      'completed',
+                    ts: toTimestampMs(ev.createdAt) ?? 0,
+                  };
+                });
+
+                timelineWithTs.sort((a, b) =>
+                  a.ts !== b.ts ? a.ts - b.ts : a.id.localeCompare(b.id)
+                );
+
+                const timeline = timelineWithTs.map(({ ts: _ts, ...rest }) => rest);
+
+                return {
+                  id: orderId,
+                  poNumber: String(d.poNumber || orderId),
+                  purchaseCompany: String(d.purchaseCompany || ''),
+                  accountName: String(d.accountName || ''),
+                  location: String(d.location || ''),
+                  terms: String(d.terms || 'Net-30'),
+                  creditStatus: String(d.creditStatus || 'Credit cleared'),
+                  tempClass:
+                    (d.tempClass as PurchaseOrder['tempClass']) ||
+                    'Ceramic Pallet',
+                  tempSpecTitle: String(d.tempSpecTitle || ''),
+                  tempSpecDetail: String(d.tempSpecDetail || ''),
+                  cases: Number(d.cases || 0),
+                  unitLabel: (d.unitLabel as 'cases' | 'boxes') || 'boxes',
+                  stage: (d.stage as OrderStage) || 'Order received',
+                  carrierWindow: String(d.carrierWindow || ''),
+                  cutoffDisplay: String(d.cutoffDisplay || ''),
+                  cutoffUrgent: Boolean(d.cutoffUrgent),
+                  carrierName: String(d.carrierName || ''),
+                  dockInfo: String(d.dockInfo || ''),
+                  currency: 'INR',
+                  totalAmount: Number(d.totalAmount || 0),
+                  orderDate: String(d.orderDate || ''),
+                  estimatedDispatchDate: String(d.estimatedDispatchDate || ''),
+                  vaultSource: String(d.vaultSource || ''),
+                  shipTo: {
+                    facility: String(d.shipToFacility || ''),
+                    address: String(d.shipToAddress || ''),
+                    contact: String(d.shipToContact || ''),
+                  },
+                  exceptionSummary: String(d.exceptionSummary || '') || undefined,
+                  waveCode: String(d.waveCode || '') || undefined,
+                  lastModifiedAt:
+                    toTimestampMs(d.updatedAt) ?? toTimestampMs(d.createdAt),
+                  lineItems,
+                  timeline,
+                };
+              })
             );
-            const tlSnap = await getDocs(
-              query(
-                collection(db, 'purchaseOrders', orderId, 'timeline'),
-                where('ownerId', '==', ownerUid),
-                limit(30)
-              )
-            );
 
-            const lineItems: OrderLineItem[] = liSnap.docs.map((itemDoc) => {
-              const li = itemDoc.data() as Record<string, unknown>;
-              return {
-                id: itemDoc.id,
-                name: String(li.name || ''),
-                sku: String(li.sku || ''),
-                lot: String(li.lot || ''),
-                expiryOrBatch: String(li.expiryOrBatch || ''),
-                allocatedQty: Number(li.allocatedQty || 0),
-                requestedQty: Number(li.requestedQty || 0),
-                unitPrice: Number(li.unitPrice || 0),
-                status: (li.status as OrderLineItem['status']) || 'Allocated',
-                subtotal: Number(li.subtotal || 0),
-              };
-            });
-
-            const timeline = tlSnap.docs.map((evDoc) => {
-              const ev = evDoc.data() as Record<string, unknown>;
-              return {
-                id: evDoc.id,
-                title: String(ev.title || ''),
-                detail: String(ev.detail || ''),
-                status: (ev.status as 'completed' | 'active' | 'warning') || 'completed',
-              };
-            });
-
-            const toTimestampMs = (val: unknown): number | undefined => {
-              if (!val) return undefined;
-              if (typeof val === 'number') return val;
-              if (
-                typeof val === 'object' &&
-                'toMillis' in val &&
-                typeof (val as { toMillis: unknown }).toMillis === 'function'
-              ) {
-                return (val as { toMillis: () => number }).toMillis();
-              }
-              if (val instanceof Date) return val.getTime();
-              if (typeof val === 'string') {
-                const parsed = Date.parse(val);
-                return Number.isNaN(parsed) ? undefined : parsed;
-              }
-              return undefined;
-            };
-
-            return {
-              id: orderId,
-              poNumber: String(d.poNumber || orderId),
-              purchaseCompany: String(d.purchaseCompany || ''),
-              accountName: String(d.accountName || ''),
-              location: String(d.location || ''),
-              terms: String(d.terms || 'Net-30'),
-              creditStatus: String(d.creditStatus || 'Credit cleared'),
-              tempClass: (d.tempClass as PurchaseOrder['tempClass']) || 'Ceramic Pallet',
-              tempSpecTitle: String(d.tempSpecTitle || ''),
-              tempSpecDetail: String(d.tempSpecDetail || ''),
-              cases: Number(d.cases || 0),
-              unitLabel: (d.unitLabel as 'cases' | 'boxes') || 'boxes',
-              stage: (d.stage as OrderStage) || 'Ready to pick',
-              carrierWindow: String(d.carrierWindow || ''),
-              cutoffDisplay: String(d.cutoffDisplay || ''),
-              cutoffUrgent: Boolean(d.cutoffUrgent),
-              carrierName: String(d.carrierName || ''),
-              dockInfo: String(d.dockInfo || ''),
-              currency: 'INR',
-              totalAmount: Number(d.totalAmount || 0),
-              orderDate: String(d.orderDate || ''),
-              estimatedDispatchDate: String(d.estimatedDispatchDate || ''),
-              vaultSource: String(d.vaultSource || ''),
-              shipTo: {
-                facility: String(d.shipToFacility || ''),
-                address: String(d.shipToAddress || ''),
-                contact: String(d.shipToContact || ''),
-              },
-              exceptionSummary: String(d.exceptionSummary || '') || undefined,
-              waveCode: String(d.waveCode || '') || undefined,
-              lastModifiedAt: toTimestampMs(d.updatedAt) ?? toTimestampMs(d.createdAt),
-              lineItems,
-              timeline,
-            };
-          })
-        );
-
-        if (!cancelled) {
-          setOrders(loaded);
-        }
-      } catch (error) {
+            if (!cancelled && seq === ordersHydrationSeq) {
+              loaded.sort(
+                (a, b) => (b.lastModifiedAt ?? 0) - (a.lastModifiedAt ?? 0)
+              );
+              setOrders(loaded);
+            }
+          } catch (error) {
+            handleFirestoreError(error, OperationType.LIST, 'purchaseOrders');
+          }
+        })();
+      },
+      (error) => {
         handleFirestoreError(error, OperationType.LIST, 'purchaseOrders');
       }
+    );
 
-      // Load Parties from Firestore
-      try {
-        const partiesSnap = await getDocs(
-          query(
-            collection(db, 'parties'),
-            where('ownerId', '==', ownerUid),
-            limit(200)
-          )
-        );
-        if (!cancelled) {
-          const cloudParties: PartyAccount[] = partiesSnap.docs.map((partyDoc) => {
-            const d = partyDoc.data() as Record<string, unknown>;
-            return {
-              id: partyDoc.id,
-              name: String(d.name || ''),
-              city: String(d.city || ''),
-              state: String(d.state || '') || undefined,
-              gst: String(d.gst || '') || undefined,
-              segment:
-                (d.segment as PartyAccount['segment']) || 'Ceramic Wholesale',
-              terms: String(d.terms || 'Net-30'),
-              creditLimit: Number(d.creditLimit || 0),
-              creditUsed: Number(d.creditUsed || 0),
-              currency: 'INR',
-              status: (d.status as PartyAccount['status']) || 'Active',
-              primaryContact: String(d.primaryContact || ''),
-              phone: String(d.phone || ''),
-              activeOrdersCount: Number(d.activeOrdersCount || 0),
-            };
-          });
-          setAccounts(cloudParties);
-        }
-      } catch (error) {
+    // 2. Live Parties listener
+    const unsubParties = onSnapshot(
+      query(
+        collection(db, 'parties'),
+        where('ownerId', '==', uid),
+        limit(200)
+      ),
+      (partiesSnap) => {
+        if (cancelled) return;
+        const cloudParties: PartyAccount[] = partiesSnap.docs.map((partyDoc) => {
+          const d = partyDoc.data() as Record<string, unknown>;
+          return {
+            id: partyDoc.id,
+            name: String(d.name || ''),
+            city: String(d.city || ''),
+            state: String(d.state || '') || undefined,
+            gst: String(d.gst || '') || undefined,
+            segment:
+              (d.segment as PartyAccount['segment']) || 'Ceramic Wholesale',
+            terms: String(d.terms || 'Net-30'),
+            creditLimit: Number(d.creditLimit || 0),
+            creditUsed: Number(d.creditUsed || 0),
+            currency: 'INR',
+            status: (d.status as PartyAccount['status']) || 'Active',
+            primaryContact: String(d.primaryContact || ''),
+            phone: String(d.phone || ''),
+            activeOrdersCount: Number(d.activeOrdersCount || 0),
+          };
+        });
+        setAccounts(cloudParties);
+      },
+      (error) => {
         handleFirestoreError(error, OperationType.LIST, 'parties');
       }
+    );
 
-      // Load Purchase Companies master from Firestore
-      try {
-        const companiesSnap = await getDocs(
-          query(
-            collection(db, 'purchaseCompanies'),
-            where('ownerId', '==', ownerUid),
-            limit(200)
-          )
-        );
-        if (!cancelled) {
-          companyDocIdsRef.current.clear();
-          const cloudCompanies: string[] = [];
-          companiesSnap.docs.forEach((companyDoc) => {
-            const d = companyDoc.data() as Record<string, unknown>;
-            const name = String(d.name || '').trim();
-            if (name) {
-              companyDocIdsRef.current.set(name, companyDoc.id);
-              cloudCompanies.push(name);
-            }
-          });
-          setPurchaseCompanies(cloudCompanies);
-        }
-      } catch (error) {
+    // 3. Live Purchase Companies master listener
+    const unsubCompanies = onSnapshot(
+      query(
+        collection(db, 'purchaseCompanies'),
+        where('ownerId', '==', uid),
+        limit(200)
+      ),
+      (companiesSnap) => {
+        if (cancelled) return;
+        companyDocIdsRef.current.clear();
+        const cloudCompanies: string[] = [];
+        companiesSnap.docs.forEach((companyDoc) => {
+          const d = companyDoc.data() as Record<string, unknown>;
+          const name = String(d.name || '').trim();
+          if (name) {
+            companyDocIdsRef.current.set(name, companyDoc.id);
+            cloudCompanies.push(name);
+          }
+        });
+        setPurchaseCompanies(cloudCompanies);
+      },
+      (error) => {
         handleFirestoreError(error, OperationType.LIST, 'purchaseCompanies');
       }
+    );
 
-      // Load Loading Plants master from Firestore
-      try {
-        const plantsSnap = await getDocs(
-          query(
-            collection(db, 'loadingPlants'),
-            where('ownerId', '==', ownerUid),
-            limit(200)
-          )
-        );
-        if (!cancelled) {
-          plantDocIdsRef.current.clear();
-          const cloudPlants: string[] = [];
-          plantsSnap.docs.forEach((plantDoc) => {
-            const d = plantDoc.data() as Record<string, unknown>;
-            const name = String(d.name || '').trim();
-            if (name) {
-              plantDocIdsRef.current.set(name, plantDoc.id);
-              cloudPlants.push(name);
-            }
-          });
-          setLoadingPlants(cloudPlants);
-        }
-      } catch (error) {
+    // 4. Live Loading Plants master listener
+    const unsubPlants = onSnapshot(
+      query(
+        collection(db, 'loadingPlants'),
+        where('ownerId', '==', uid),
+        limit(200)
+      ),
+      (plantsSnap) => {
+        if (cancelled) return;
+        plantDocIdsRef.current.clear();
+        const cloudPlants: string[] = [];
+        plantsSnap.docs.forEach((plantDoc) => {
+          const d = plantDoc.data() as Record<string, unknown>;
+          const name = String(d.name || '').trim();
+          if (name) {
+            plantDocIdsRef.current.set(name, plantDoc.id);
+            cloudPlants.push(name);
+          }
+        });
+        setLoadingPlants(cloudPlants);
+      },
+      (error) => {
         handleFirestoreError(error, OperationType.LIST, 'loadingPlants');
       }
+    );
 
-      // Load Tile Sizes & Rates master from Firestore
-      try {
-        const tilesSnap = await getDocs(
-          query(
-            collection(db, 'tileSizes'),
-            where('ownerId', '==', ownerUid),
-            limit(200)
-          )
-        );
-        if (!cancelled) {
-          tileDocIdsRef.current.clear();
-          const cloudTiles: TileCatalogOption[] = [];
-          tilesSnap.docs.forEach((tileDoc) => {
-            const d = tileDoc.data() as Record<string, unknown>;
-            const sku = String(d.sku || '').trim();
-            const size = String(d.size || '').trim();
-            if (sku && size) {
-              tileDocIdsRef.current.set(sku, tileDoc.id);
-              cloudTiles.push({
-                size,
-                label: String(d.label || size),
-                sku,
-                defaultPrice: Number(d.defaultPrice || 0),
-              });
-            }
-          });
-          setTileCatalog(cloudTiles);
-        }
-      } catch (error) {
+    // 5. Live Tile Sizes master listener
+    const unsubTiles = onSnapshot(
+      query(
+        collection(db, 'tileSizes'),
+        where('ownerId', '==', uid),
+        limit(200)
+      ),
+      (tilesSnap) => {
+        if (cancelled) return;
+        tileDocIdsRef.current.clear();
+        const cloudTiles: TileCatalogOption[] = [];
+        tilesSnap.docs.forEach((tileDoc) => {
+          const d = tileDoc.data() as Record<string, unknown>;
+          const sku = String(d.sku || '').trim();
+          const size = String(d.size || '').trim();
+          if (sku && size) {
+            tileDocIdsRef.current.set(sku, tileDoc.id);
+            cloudTiles.push({
+              size,
+              label: String(d.label || size),
+              sku,
+              defaultPrice: Number(d.defaultPrice || 0),
+            });
+          }
+        });
+        setTileCatalog(cloudTiles);
+      },
+      (error) => {
         handleFirestoreError(error, OperationType.LIST, 'tileSizes');
       }
-    }
-
-    void loadFromFirestore(uid);
+    );
 
     return () => {
       cancelled = true;
+      unsubOrders();
+      unsubParties();
+      unsubCompanies();
+      unsubPlants();
+      unsubTiles();
     };
-  }, [authReady, firebaseUser?.uid, emailVerified]);
+  }, [authReady, firebaseUser?.uid]);
 
   useEffect(() => {
     ordersRef.current = orders;
@@ -1184,6 +1174,35 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
     []
   );
 
+  const signInWithGoogle = useCallback(async (): Promise<AuthResult> => {
+    try {
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ login_hint: AUTHORIZED_EMAIL });
+      const credential = await signInWithPopup(auth, provider);
+      const email = (credential.user.email || '').trim().toLowerCase();
+      if (email !== AUTHORIZED_EMAIL) {
+        await firebaseSignOut(auth);
+        const msg = `Access denied. Only ${AUTHORIZED_EMAIL} is authorized to sign in.`;
+        setAuthError(msg);
+        return { ok: false, error: msg };
+      }
+      setAuthError(null);
+      setActiveView('dashboard');
+      return { ok: true };
+    } catch (err) {
+      const code =
+        typeof err === 'object' && err !== null && 'code' in err
+          ? String((err as { code: unknown }).code)
+          : '';
+      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+        return { ok: false };
+      }
+      const msg = mapFirebaseAuthError(err);
+      setAuthError(msg);
+      return { ok: false, error: msg };
+    }
+  }, []);
+
   const sendPasswordReset = useCallback(
     async (email: string): Promise<AuthResult> => {
       const normalized = email.trim().toLowerCase();
@@ -1203,34 +1222,10 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
     []
   );
 
-  const sendVerification = useCallback(async (): Promise<AuthResult> => {
-    if (!auth.currentUser) {
-      return { ok: false, error: 'Not signed in.' };
-    }
-    try {
-      await sendEmailVerification(auth.currentUser);
-      return { ok: true };
-    } catch {
-      return {
-        ok: false,
-        error: 'Could not send verification email right now. Please try again shortly.',
-      };
-    }
-  }, []);
-
-  const refreshVerificationStatus = useCallback(async (): Promise<boolean> => {
-    if (!auth.currentUser) return false;
-    await auth.currentUser.reload();
-    const verified = Boolean(auth.currentUser.emailVerified);
-    setEmailVerified(verified);
-    return verified;
-  }, []);
-
   const signOut = useCallback(async () => {
     await firebaseSignOut(auth);
     setSession(null);
     setFirebaseUser(null);
-    setEmailVerified(false);
     setOrders([]);
     setAccounts([]);
     setPurchaseCompanies([]);
@@ -1301,15 +1296,15 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
   const persistOrderToFirestore = useCallback(
     async (order: PurchaseOrder, nextCounterValue: number) => {
       const uid = auth.currentUser?.uid;
-      if (!uid || !auth.currentUser?.emailVerified) return;
+      if (!uid) return;
 
       const batch = writeBatch(db);
       const orderRef = doc(db, 'purchaseOrders', order.id);
 
       batch.set(orderRef, {
         poNumber: clampStr(order.poNumber, 32),
-        purchaseCompany: clampStr(order.purchaseCompany, 120),
-        accountName: clampStr(order.accountName, 120),
+        purchaseCompany: clampStr(order.purchaseCompany, 120) || 'Glitera Ceramic',
+        accountName: clampStr(order.accountName, 120) || 'Unnamed Party',
         location: clampStr(order.location, 100),
         terms: clampStr(order.terms, 32),
         creditStatus: clampStr(order.creditStatus, 80),
@@ -1344,8 +1339,8 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
         batch.set(liRef, {
           orderId: order.id,
           ownerId: uid,
-          name: clampStr(li.name, 160),
-          sku: clampStr(li.sku, 40),
+          name: clampStr(li.name, 160) || 'Tile Item',
+          sku: clampStr(li.sku, 40) || 'GC-TILE',
           lot: clampStr(li.lot, 40),
           expiryOrBatch: clampStr(li.expiryOrBatch, 60),
           allocatedQty: li.allocatedQty,
@@ -1363,7 +1358,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
         batch.set(evRef, {
           orderId: order.id,
           ownerId: uid,
-          title: clampStr(ev.title, 160),
+          title: clampStr(ev.title, 160) || 'Order updated',
           detail: clampStr(ev.detail, 200),
           status: ev.status,
           createdAt: serverTimestamp(),
@@ -1550,20 +1545,32 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
       })
     );
 
-    // Sync wave assignment to Firestore for existing cloud documents
+    // Sync wave assignment and timeline event to Firestore
     const uid = auth.currentUser?.uid;
-    if (uid && auth.currentUser?.emailVerified) {
+    if (uid) {
+      const waveEventDate = new Date().toISOString().slice(0, 10);
       orderIds.forEach((orderId) => {
         void (async () => {
           const ref = doc(db, 'purchaseOrders', orderId);
           try {
             const snap = await getDoc(ref);
             if (snap.exists() && snap.data().stage !== 'Dispatched') {
-              await updateDoc(ref, {
+              const batch = writeBatch(db);
+              batch.update(ref, {
                 stage: 'In picking wave',
                 waveCode,
                 updatedAt: serverTimestamp(),
               });
+              const evId = `ev-${orderId}-wave-${Date.now()}`;
+              batch.set(doc(db, 'purchaseOrders', orderId, 'timeline', evId), {
+                orderId,
+                ownerId: uid,
+                title: clampStr(`Released to picking wave ${waveCode}`, 160),
+                detail: clampStr(`${waveEventDate} · Assigned to pick station`, 200),
+                status: 'completed',
+                createdAt: serverTimestamp(),
+              });
+              await batch.commit();
             }
           } catch (error) {
             handleFirestoreError(error, OperationType.UPDATE, `purchaseOrders/${orderId}`);
@@ -1582,6 +1589,15 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
         targetOrder && nextStage === 'Ready to pick' && targetOrder.stage === 'Credit hold'
           ? 'Credit override approved'
           : targetOrder?.creditStatus || 'Credit cleared';
+
+      const newEventId = `ev-${orderId}-${Date.now()}`;
+      const newEventTitle = clampStr(`Moved to ${nextStage}`, 160);
+      const newEventDetail = clampStr(
+        `${new Date().toISOString().slice(0, 10)} · Updated by Glitera Ceramic`,
+        200
+      );
+      const newEventStatus: 'completed' | 'active' =
+        nextStage === 'Dispatched' ? 'completed' : 'active';
 
       const updatedOrder: PurchaseOrder | null = targetOrder
         ? {
@@ -1603,10 +1619,10 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
                   : ev
               ),
               {
-                id: `ev-${targetOrder.id}-${Date.now()}`,
-                title: `Moved to ${nextStage}`,
-                detail: `${new Date().toISOString().slice(0, 10)} · Updated by Glitera Ceramic`,
-                status: nextStage === 'Dispatched' ? 'completed' : 'active',
+                id: newEventId,
+                title: newEventTitle,
+                detail: newEventDetail,
+                status: newEventStatus,
               },
             ],
             lastModifiedAt: Date.now(),
@@ -1618,18 +1634,50 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
       );
 
       const uid = auth.currentUser?.uid;
-      if (uid && auth.currentUser?.emailVerified) {
+      if (uid) {
         void (async () => {
           const ref = doc(db, 'purchaseOrders', orderId);
           try {
             const snap = await getDoc(ref);
             if (snap.exists()) {
               if (snap.data().stage !== 'Dispatched') {
-                await updateDoc(ref, {
+                const batch = writeBatch(db);
+                batch.update(ref, {
                   stage: nextStage,
                   creditStatus: clampStr(nextCreditStatus, 80),
                   updatedAt: serverTimestamp(),
                 });
+
+                if (nextStage === 'Ready to pick' && targetOrder) {
+                  targetOrder.lineItems.forEach((li) => {
+                    const liRef = doc(
+                      db,
+                      'purchaseOrders',
+                      orderId,
+                      'lineItems',
+                      li.id
+                    );
+                    batch.update(liRef, {
+                      allocatedQty: li.requestedQty,
+                      status: 'Allocated',
+                      updatedAt: serverTimestamp(),
+                    });
+                  });
+                }
+
+                batch.set(
+                  doc(db, 'purchaseOrders', orderId, 'timeline', newEventId),
+                  {
+                    orderId,
+                    ownerId: uid,
+                    title: newEventTitle,
+                    detail: newEventDetail,
+                    status: newEventStatus,
+                    createdAt: serverTimestamp(),
+                  }
+                );
+
+                await batch.commit();
               }
             } else if (updatedOrder) {
               await persistOrderToFirestore(updatedOrder, nextPoCounter);
@@ -1723,7 +1771,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
       );
 
       const uid = auth.currentUser?.uid;
-      if (uid && auth.currentUser?.emailVerified) {
+      if (uid) {
         void (async () => {
           const orderRef = doc(db, 'purchaseOrders', orderId);
           try {
@@ -1835,7 +1883,7 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
     clearLegacyLocalStorage();
 
     const uid = auth.currentUser?.uid;
-    if (uid && auth.currentUser?.emailVerified) {
+    if (uid) {
       await eraseAllFirestoreCollections(uid);
     }
   }, []);
@@ -1892,12 +1940,10 @@ export function OrdersProvider({ children }: { children: React.ReactNode }) {
   const value: OrdersContextValue = {
     authReady,
     session,
-    emailVerified,
     authError,
     signIn,
+    signInWithGoogle,
     sendPasswordReset,
-    sendVerification,
-    refreshVerificationStatus,
     signOut,
     activeView,
     navigate,

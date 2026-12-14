@@ -24,11 +24,10 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // Exclusive operator authorization: verified gliteraceramic@gmail.com only
+    // Exclusive operator authorization: gliteraceramic@gmail.com only
     function isAuthorizedOperator() {
       return isSignedIn()
-        && request.auth.token.email == 'gliteraceramic@gmail.com'
-        && request.auth.token.email_verified == true;
+        && request.auth.token.email == 'gliteraceramic@gmail.com';
     }
 
     function isValidStage(val) {
